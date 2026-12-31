@@ -364,6 +364,64 @@
       transform: scale(1.05);
     }
 
+    /* Cutie Stickers Showcase */
+    .stickers-box {
+      background: rgba(75, 0, 130, 0.22);
+      border: 1.5px solid rgba(255, 192, 217, 0.36);
+      border-radius: 22px;
+      padding: 14px 12px 16px;
+      text-align: center;
+    }
+
+    .stickers-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .sticker-card {
+      background: rgba(10, 0, 16, 0.48);
+      border: 1px solid rgba(255, 192, 217, 0.28);
+      border-radius: 16px;
+      padding: 10px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+
+    .sticker-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: var(--pink);
+      box-shadow: 0 8px 20px rgba(255, 192, 217, 0.25);
+    }
+
+    .sticker-img {
+      width: 100%;
+      height: 88px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(255, 192, 217, 0.22));
+      animation: stickerBob 4s ease-in-out infinite;
+    }
+
+    .sticker-card:nth-child(2) .sticker-img { animation-delay: 0.7s; }
+    .sticker-card:nth-child(3) .sticker-img { animation-delay: 1.4s; }
+
+    @keyframes stickerBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .sticker-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--pink);
+      letter-spacing: 0.02em;
+    }
+
     /* Do's & Don'ts */
     .dnd-grid {
       display: grid;
@@ -545,6 +603,24 @@
     <div class="mood-wrap anim d6">
       <img class="mood-photo" src="assets/carrd_banner.jpg" alt="Yuki aesthetic photo" />
     </div>
+
+    <section class="stickers-box anim d6">
+      <div class="section-label">🌸 Favorite Cuties</div>
+      <div class="stickers-row">
+        <div class="sticker-card">
+          <img class="sticker-img" src="assets/eimiko_heart.png" alt="Eimiko heart" />
+          <span class="sticker-label">Eimiko</span>
+        </div>
+        <div class="sticker-card">
+          <img class="sticker-img" src="assets/yae_fox.png" alt="Yae Fox" />
+          <span class="sticker-label">Miko Fox</span>
+        </div>
+        <div class="sticker-card">
+          <img class="sticker-img" src="assets/kafka_chibi.png" alt="Kafka chibi" />
+          <span class="sticker-label">Kafka</span>
+        </div>
+      </div>
+    </section>
 
     <section class="dnd-grid anim d7">
       <div class="dnd-box">
