@@ -54,7 +54,7 @@
       z-index: 0;
       pointer-events: none;
       background:
-        linear-gradient(165deg, rgba(10, 0, 16, 0.18) 0%, rgba(25, 4, 43, 0.28) 55%, rgba(10, 0, 16, 0.36) 100%),
+        linear-gradient(165deg, rgba(10, 0, 16, 0.12) 0%, rgba(25, 4, 43, 0.20) 55%, rgba(10, 0, 16, 0.28) 100%),
         url("assets/cute_bg.jpg") center 28% / cover no-repeat;
       transform: translateZ(0);
     }
@@ -62,7 +62,7 @@
     @media (min-width: 768px) {
       .bg-layer {
         background:
-          linear-gradient(165deg, rgba(10, 0, 16, 0.22) 0%, rgba(25, 4, 43, 0.32) 55%, rgba(10, 0, 16, 0.42) 100%),
+          linear-gradient(165deg, rgba(10, 0, 16, 0.14) 0%, rgba(25, 4, 43, 0.22) 55%, rgba(10, 0, 16, 0.30) 100%),
           url("assets/cute_bg.jpg") center 42% / cover no-repeat;
       }
 
@@ -70,12 +70,6 @@
         max-width: 560px;
         padding: 32px 28px 28px;
       }
-    }
-
-    .card {
-      background: rgba(16, 4, 28, 0.58);
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
     }
 
     /* Glowing crescent moon in top corner */
@@ -165,14 +159,15 @@
       z-index: 2;
       width: 100%;
       max-width: 500px;
-      background: var(--card-bg);
-      border: 2px solid rgba(255, 192, 217, 0.42);
+      background: rgba(16, 4, 28, 0.38);
+      border: 2px solid rgba(255, 192, 217, 0.45);
       border-radius: 30px;
       padding: 28px 20px 26px;
       box-shadow:
-        0 0 42px rgba(123, 47, 155, 0.45),
-        0 0 20px rgba(255, 192, 217, 0.16);
-      backdrop-filter: blur(16px);
+        0 0 42px rgba(123, 47, 155, 0.42),
+        0 0 20px rgba(255, 192, 217, 0.18);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -680,8 +675,8 @@
     }
 
     .about-card {
-      background: rgba(75, 0, 130, 0.22);
-      border: 1.5px solid rgba(255, 192, 217, 0.35);
+      background: rgba(16, 4, 28, 0.36);
+      border: 1.5px solid rgba(255, 192, 217, 0.38);
       border-radius: 20px;
       padding: 16px;
       display: flex;
