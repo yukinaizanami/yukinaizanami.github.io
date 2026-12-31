@@ -35,9 +35,8 @@
     body {
       font-family: "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", rounded, sans-serif;
       background:
-        radial-gradient(circle at 82% 10%, rgba(123, 47, 155, 0.38), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(75, 0, 130, 0.45), transparent 50%),
-        linear-gradient(165deg, #0A0010 0%, #19042B 48%, #0A0010 100%);
+        linear-gradient(165deg, rgba(10, 0, 16, 0.22) 0%, rgba(25, 4, 43, 0.34) 55%, rgba(10, 0, 16, 0.42) 100%),
+        url("assets/cute_bg.jpg") center / cover fixed no-repeat;
       color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
@@ -49,13 +48,14 @@
       transition: background 0.45s var(--ease);
     }
 
-    body.cute-mode {
+    body.plain-bg {
       background:
-        linear-gradient(165deg, rgba(10, 0, 16, 0.22) 0%, rgba(25, 4, 43, 0.34) 55%, rgba(10, 0, 16, 0.42) 100%),
-        url("assets/cute_bg.jpg") center / cover fixed no-repeat;
+        radial-gradient(circle at 82% 10%, rgba(123, 47, 155, 0.38), transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(75, 0, 130, 0.45), transparent 50%),
+        linear-gradient(165deg, #0A0010 0%, #19042B 48%, #0A0010 100%);
     }
 
-    body.cute-mode .card {
+    body:not(.plain-bg) .card {
       background: rgba(16, 4, 28, 0.72);
       backdrop-filter: blur(10px);
     }
@@ -948,7 +948,7 @@
       document.querySelectorAll('.slide-tab').forEach(t => t.classList.remove('active'));
       document.getElementById('slide-' + name).classList.add('active');
       document.querySelector('.slide-tab[data-slide="' + name + '"]').classList.add('active');
-      document.body.classList.toggle('cute-mode', name === 'cute');
+      document.body.classList.toggle('plain-bg', name === 'cute');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
