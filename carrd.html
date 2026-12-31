@@ -522,6 +522,100 @@
       margin-top: 2px;
     }
 
+    /* Slide Switcher */
+    .slide-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(10, 0, 16, 0.55);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 192, 217, 0.35);
+    }
+
+    .slide-tab {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      transition: all 0.28s var(--ease);
+    }
+
+    .slide-tab.active {
+      color: var(--black);
+      background: linear-gradient(135deg, var(--pink), var(--pink-bright));
+      box-shadow: 0 4px 14px rgba(255, 192, 217, 0.35);
+    }
+
+    .slide-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: slideSwap 0.42s var(--ease) forwards;
+    }
+
+    .slide-panel.active {
+      display: flex;
+    }
+
+    @keyframes slideSwap {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .about-card {
+      background: rgba(75, 0, 130, 0.22);
+      border: 1.5px solid rgba(255, 192, 217, 0.35);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .about-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(10, 0, 16, 0.55);
+      border: 1px solid rgba(255, 192, 217, 0.38);
+      color: var(--ink);
+    }
+
+    .soft-note {
+      border: 2px solid var(--pink);
+      background: linear-gradient(135deg, rgba(255, 192, 217, 0.16), rgba(123, 47, 155, 0.28));
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 0 22px rgba(255, 192, 217, 0.18);
+    }
+
+    .soft-note p {
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -554,6 +648,13 @@
 
   <main class="card">
     <div class="theme-badge anim d1">🌙 Evernight Bambi Diva</div>
+
+    <nav class="slide-tabs anim d1" aria-label="Carrd pages">
+      <button class="slide-tab active" data-slide="profile" onclick="showSlide('profile')">🌙 Profile</button>
+      <button class="slide-tab" data-slide="more" onclick="showSlide('more')">🌸 More About Me</button>
+    </nav>
+
+    <div id="slide-profile" class="slide-panel active">
 
     <header class="header anim d2">
       <img class="pfp-square" src="assets/carrd_pfp.jpg" alt="Yuki profile picture" />
@@ -644,17 +745,78 @@
     </section>
 
     <section class="links anim d8">
-      <a class="link-btn primary" href="index.html">🎵 My Apps (Pookify • Desktop • StudyPaws)</a>
+      <button class="link-btn primary" style="cursor:pointer;font-family:inherit;" onclick="showSlide('more')">🌸 Next Slide: Craft, Passions &amp; More About Me →</button>
+      <a class="link-btn" href="index.html">🎵 My Apps (Pookify • Desktop • StudyPaws)</a>
       <a class="link-btn" href="https://en.pronouns.page/@yukinaizanami" target="_blank" rel="noopener">🌸 Pronouns Page (she/her)</a>
       <a class="link-btn" href="https://buymeacoffee.com/yukinaizanami" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
       <a class="link-btn" href="https://discord.gg/jstD5Xfpen" target="_blank" rel="noopener">💬 Support (Discord)</a>
       <a class="link-btn" href="https://www.instagram.com/yukinaizanami" target="_blank" rel="noopener">📸 Instagram (@yukinaizanami)</a>
       <a class="link-btn" href="https://github.com/yukinaizanami" target="_blank" rel="noopener">💻 GitHub</a>
     </section>
+    </div>
+
+    <div id="slide-more" class="slide-panel">
+      <section class="about-card">
+        <div class="section-label">💻 Craft &amp; Tech</div>
+        <p style="font-size:0.9rem;font-weight:700;color:var(--ink);">I do gay coding &amp; multiple creative/tech things:</p>
+        <div class="chip-wrap">
+          <span class="chip">🏳️‍🌈 Gay Coding</span>
+          <span class="chip">🎧 Audio Engineering</span>
+          <span class="chip">🔌 IoT</span>
+          <span class="chip">🐧 Linux</span>
+        </div>
+      </section>
+
+      <section class="about-card">
+        <div class="section-label">🎨 Arts, Mind &amp; Fashion</div>
+        <div class="chip-wrap">
+          <span class="chip">🧠 Psychology</span>
+          <span class="chip">🌌 Neurological Philosophy</span>
+          <span class="chip">🎤 Music Covers</span>
+          <span class="chip">🎭 Funny Voice Acting (VA)</span>
+          <span class="chip">👗 Fashion Design (Gothic • Victorian • Traditional &amp; Cultural Blending)</span>
+        </div>
+      </section>
+
+      <section class="about-card">
+        <div class="section-label">💗 Heart, Values &amp; Life</div>
+        <div class="chip-wrap">
+          <span class="chip">🤝 Social Work</span>
+          <span class="chip">✨ Helping People Out</span>
+          <span class="chip">🌿 Humanist</span>
+          <span class="chip">🤱 Love Being a Mom</span>
+          <span class="chip">🐾 Animal Lover</span>
+          <span class="chip">🌸 Always Being Kind</span>
+        </div>
+      </section>
+
+      <section class="soft-note">
+        <div class="warning-title">🎀 Gentle Reminder</div>
+        <p>
+          Please be nice to me — I have RSD, ADHD, depression, and other trauma.<br />
+          Kindness goes a long way. 💗
+        </p>
+      </section>
+
+      <section class="links">
+        <button class="link-btn primary" style="cursor:pointer;font-family:inherit;" onclick="showSlide('profile')">← Back to Profile</button>
+        <a class="link-btn" href="index.html">🎵 My Apps (Pookify • Desktop • StudyPaws)</a>
+      </section>
+    </div>
 
     <footer class="footer anim d8">
       Evernight Bambi Diva • Yuki (@yukinaizanami)
     </footer>
   </main>
+
+  <script>
+    function showSlide(name) {
+      document.querySelectorAll('.slide-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.slide-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('slide-' + name).classList.add('active');
+      document.querySelector('.slide-tab[data-slide="' + name + '"]').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
 </body>
 </html>
