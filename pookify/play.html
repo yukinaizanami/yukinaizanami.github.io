@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Play on Pookify</title>
+  <meta name="theme-color" content="#0A0010" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #4b0082 0%, #0a0010 68%);
+      color: #fff;
+      font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(20, 6, 32, 0.88);
+      border: 1.5px solid rgba(255, 192, 217, 0.45);
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 32px rgba(255, 192, 217, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255, 192, 217, 0.16);
+      color: #ffc0d9;
+      border: 1px solid rgba(255, 192, 217, 0.35);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      color: #fff;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .artist {
+      font-size: 15px;
+      color: #ffc0d9;
+      opacity: 0.92;
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+    .status {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ffc0d9, #ff8fc0);
+      color: #1a0024;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffc0d9;
+      border: 1px solid rgba(255, 192, 217, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">POOKIFY</div>
+    <h1 id="song-title">Opening in Pookify…</h1>
+    <p class="artist" id="song-artist">Sakura Music Player</p>
+    <p class="status" id="status-msg">
+      Trying to open Pookify now. If you don't have Pookify installed, redirecting to GitHub in a moment…
+    </p>
+    <a class="btn btn-primary" id="open-app" href="pookify://play">Play on Pookify</a>
+    <a class="btn btn-secondary" id="git-link" href="https://github.com/yukinaizanami/Pookify">Get Pookify on GitHub</a>
+  </main>
+  <script>
+    (function () {
+      var GIT_URL = "https://github.com/yukinaizanami/Pookify";
+      var params = new URLSearchParams(window.location.search || "");
+      var v = (params.get("v") || "").trim();
+      var t = (params.get("t") || "").trim();
+      var a = (params.get("a") || "").trim();
+      var q = (params.get("q") || (a + " " + t).trim()).trim();
+
+      var titleEl = document.getElementById("song-title");
+      var artistEl = document.getElementById("song-artist");
+      var statusEl = document.getElementById("status-msg");
+      var openBtn = document.getElementById("open-app");
+
+      if (t) titleEl.textContent = t;
+      if (a) artistEl.textContent = a;
+
+      var target = new URLSearchParams();
+      if (v) target.set("v", v);
+      if (t) target.set("t", t);
+      if (a) target.set("a", a);
+      if (q) target.set("q", q);
+      var deepLink = "pookify://play" + (target.toString() ? "?" + target.toString() : "");
+      openBtn.href = deepLink;
+
+      var opened = false;
+      function cancelRedirect() {
+        opened = true;
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        statusEl.textContent = "Opening song in Pookify…";
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) cancelRedirect();
+      });
+      window.addEventListener("pagehide", cancelRedirect);
+      window.addEventListener("blur", cancelRedirect);
+
+      var timer = setTimeout(function () {
+        if (!opened && !document.hidden) {
+          statusEl.textContent = "Pookify wasn't detected on this device — redirecting to GitHub…";
+          window.location.replace(GIT_URL);
+        }
+      }, 1800);
+
+      try {
+        window.location.href = deepLink;
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
