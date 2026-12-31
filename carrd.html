@@ -46,6 +46,13 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
+      transition: background 0.45s var(--ease);
+    }
+
+    body.cute-mode {
+      background:
+        linear-gradient(165deg, rgba(10, 0, 16, 0.58) 0%, rgba(25, 4, 43, 0.72) 55%, rgba(10, 0, 16, 0.78) 100%),
+        url("assets/cute_bg.jpg") center / cover fixed no-repeat;
     }
 
     /* Glowing crescent moon in top corner */
@@ -843,6 +850,10 @@
         </p>
       </section>
 
+      <div class="mood-wrap">
+        <img class="mood-photo" src="assets/eimiko_eyes.jpg" alt="Eimiko eyes" style="height:190px;" />
+      </div>
+
       <section class="about-card">
         <div class="section-label">📚 Favorite Thinkers &amp; Books</div>
         <div class="chip-wrap">
@@ -890,6 +901,7 @@
       document.querySelectorAll('.slide-tab').forEach(t => t.classList.remove('active'));
       document.getElementById('slide-' + name).classList.add('active');
       document.querySelector('.slide-tab[data-slide="' + name + '"]').classList.add('active');
+      document.body.classList.toggle('cute-mode', name === 'cute');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
