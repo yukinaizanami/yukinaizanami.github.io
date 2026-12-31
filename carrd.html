@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/jpeg" href="assets/carrd_pfp.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/eimiko_hug.jpg" />
+  <link rel="preload" as="image" href="assets/cute_bg.jpg" />
+  <link rel="preload" as="image" href="assets/eimiko_hug.jpg" />
   <style>
     :root {
       --pink: #FFC0D9;
@@ -188,6 +190,15 @@
       gap: 8px;
     }
 
+    .pfp-wrap {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      margin-bottom: 6px;
+    }
+
     .pfp-square {
       width: 136px;
       height: 136px;
@@ -196,7 +207,34 @@
       border: 3px solid var(--pink);
       animation: pfpPulse 3.6s ease-in-out infinite;
       transition: transform 0.3s var(--ease);
-      margin-bottom: 6px;
+      display: block;
+    }
+
+    .pfp-square.staring {
+      transform: scale(1.08);
+      box-shadow: 0 0 36px rgba(255, 148, 194, 0.9), 0 0 60px rgba(123, 47, 155, 0.75);
+    }
+
+    .stare-tag {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      background: var(--pink);
+      color: var(--black);
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+    }
+
+    .pfp-wrap.is-staring .stare-tag {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
     }
 
     .pfp-square:hover {
@@ -708,7 +746,10 @@
     <div id="slide-profile" class="slide-panel active">
 
     <header class="header anim d2">
-      <img class="pfp-square tap-rotate" src="assets/eimiko_hug.jpg" alt="Yuki profile picture" style="cursor:pointer;" onclick="this.classList.remove('is-active');void this.offsetWidth;this.classList.add('is-active');" />
+      <div class="pfp-wrap" onclick="toggleStare(this)" title="Tap me 👀">
+        <img id="main-pfp" class="pfp-square" src="assets/eimiko_hug.jpg" alt="Yuki profile picture" fetchpriority="high" decoding="async" />
+        <span class="stare-tag">👀 staring at u</span>
+      </div>
       <h1 class="name">Yuki</h1>
       <div class="subnames">@yukinaizanami • Queenofdivas</div>
       <div class="pills">
@@ -754,7 +795,7 @@
     </section>
 
     <div class="mood-wrap anim d6">
-      <img class="mood-photo" src="assets/carrd_banner.jpg" alt="Yuki aesthetic photo" />
+      <img class="mood-photo" src="assets/carrd_banner.jpg" alt="Yuki aesthetic photo" loading="lazy" decoding="async" />
     </div>
 
     <section class="dnd-grid anim d7">
@@ -839,20 +880,20 @@
         <div class="section-label">🌸 Favorite Cuties (tap / double-tap!)</div>
         <div class="stickers-row">
           <div class="sticker-card" onclick="triggerSpin(this)">
-            <img class="sticker-img tap-rotate" src="assets/eimiko_hug.jpg" alt="Eimiko hug" style="width:88px;height:88px;border-radius:14px;object-fit:cover;" />
+            <img class="sticker-img tap-rotate" src="assets/eimiko_hug.jpg" alt="Eimiko hug" style="width:88px;height:88px;border-radius:14px;object-fit:cover;" loading="lazy" decoding="async" />
             <span class="sticker-label">Eimiko ↻</span>
           </div>
           <div class="sticker-card" onclick="popEmojis(this, ['💗','💖','💕','💓','💘'])">
-            <img class="sticker-img" src="assets/eimiko_heart.png" alt="Eimiko heart" />
+            <img class="sticker-img" src="assets/eimiko_heart.png" alt="Eimiko heart" loading="lazy" decoding="async" />
             <span class="sticker-label">Heart 💗</span>
           </div>
           <div class="sticker-card" onclick="triggerJump(this)">
-            <img class="sticker-img tap-jump" src="assets/yae_fox.png" alt="Yae Fox" />
+            <img class="sticker-img tap-jump" src="assets/yae_fox.png" alt="Yae Fox" loading="lazy" decoding="async" />
             <span class="sticker-label">Miko Fox 🐾</span>
           </div>
         </div>
         <div class="sticker-card" style="margin-top:10px;" onclick="popEmojis(this, ['✨','✦','✧','🌟'])">
-          <img class="sticker-img" src="assets/kafka_kuru.gif" alt="Kafka kuru-kuru GIF" />
+          <img class="sticker-img" src="assets/kafka_kuru.gif" alt="Kafka kuru-kuru GIF" loading="lazy" decoding="async" />
           <span class="sticker-label">Kafka</span>
         </div>
       </section>
@@ -877,15 +918,15 @@
         <div class="section-label">✨ Cute Stuff (tap / double-tap!)</div>
         <div class="stickers-row">
           <div class="sticker-card" onclick="popEmojis(this, ['✨','✦','✧','🌟','💫'])">
-            <img class="sticker-img" src="assets/eimiko_chibi.png" alt="Eimiko chibi" />
+            <img class="sticker-img" src="assets/eimiko_chibi.png" alt="Eimiko chibi" loading="lazy" decoding="async" />
             <span class="sticker-label">Eimiko ✨</span>
           </div>
           <div class="sticker-card" onclick="popEmojis(this, ['📖','📚','📝','✨'])">
-            <img class="sticker-img" src="assets/ei_book.png" alt="Ei reading" />
+            <img class="sticker-img" src="assets/ei_book.png" alt="Ei reading" loading="lazy" decoding="async" />
             <span class="sticker-label">Bookworm Ei 📖</span>
           </div>
           <div class="sticker-card" onclick="popEmojis(this, ['😭','😢','🥺','💧'])">
-            <img class="sticker-img" src="assets/ei_stars.jpg" alt="Starry-eyed Ei" style="width:88px;height:88px;border-radius:14px;object-fit:contain;" />
+            <img class="sticker-img" src="assets/ei_stars.jpg" alt="Starry-eyed Ei" style="width:88px;height:88px;border-radius:14px;object-fit:contain;" loading="lazy" decoding="async" />
             <span class="sticker-label">Sparkle Ei 😭</span>
           </div>
         </div>
@@ -954,6 +995,13 @@
 
     function triggerSpin(card) { triggerAnim(card, '.tap-rotate'); }
     function triggerJump(card) { triggerAnim(card, '.tap-jump'); }
+
+    function toggleStare(wrap) {
+      const img = document.getElementById('main-pfp');
+      const staring = wrap.classList.toggle('is-staring');
+      img.classList.toggle('staring', staring);
+      img.src = staring ? 'assets/yae_stare.jpg' : 'assets/eimiko_hug.jpg';
+    }
 
     function popEmojis(card, pool) {
       for (let i = 0; i < 6; i++) {
