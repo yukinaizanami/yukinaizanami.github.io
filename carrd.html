@@ -471,6 +471,15 @@
       color: var(--pink);
     }
 
+    .sticker-spin {
+      animation: kuruSpin 3.2s linear infinite !important;
+    }
+
+    @keyframes kuruSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     /* Links */
     .links {
       display: flex;
@@ -795,7 +804,7 @@
             <span class="sticker-label">Miko Fox</span>
           </div>
           <div class="sticker-card">
-            <img class="sticker-img" src="assets/kafka_chibi.png" alt="Kafka chibi" />
+            <img class="sticker-img sticker-spin" src="assets/kafka_chibi.png" alt="Kafka chibi" />
             <span class="sticker-label">Kafka</span>
           </div>
         </div>
