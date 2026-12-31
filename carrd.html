@@ -394,6 +394,7 @@
     }
 
     .sticker-card {
+      position: relative;
       background: rgba(10, 0, 16, 0.48);
       border: 1px solid rgba(255, 192, 217, 0.28);
       border-radius: 16px;
@@ -402,7 +403,48 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
       transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+
+    .tap-rotate.is-active {
+      animation: tapSpin 0.7s var(--ease) !important;
+    }
+
+    @keyframes tapSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .tap-jump.is-active {
+      animation: foxJump 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
+    }
+
+    @keyframes foxJump {
+      0% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-22px) scale(1.1, 0.94); }
+      60% { transform: translateY(-4px) scale(0.95, 1.05); }
+      80% { transform: translateY(-10px) scale(1.03); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .pop-emoji {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 20;
+      animation: emojiPop 0.95s var(--ease) forwards;
+    }
+
+    @keyframes emojiPop {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+      70% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot)); }
     }
 
     .sticker-card:hover {
@@ -801,20 +843,24 @@
       </section>
 
       <section class="stickers-box">
-        <div class="section-label">🌸 Favorite Cuties</div>
+        <div class="section-label">🌸 Favorite Cuties (tap / double-tap!)</div>
         <div class="stickers-row">
-          <div class="sticker-card">
+          <div class="sticker-card" onclick="triggerSpin(this)">
+            <img class="sticker-img tap-rotate" src="assets/eimiko_hug.jpg" alt="Eimiko hug" style="width:88px;height:88px;border-radius:14px;object-fit:cover;" />
+            <span class="sticker-label">Eimiko ↻</span>
+          </div>
+          <div class="sticker-card" onclick="popEmojis(this, ['💗','💖','💕','💓','💘'])">
             <img class="sticker-img" src="assets/eimiko_heart.png" alt="Eimiko heart" />
-            <span class="sticker-label">Eimiko</span>
+            <span class="sticker-label">Heart 💗</span>
           </div>
-          <div class="sticker-card">
-            <img class="sticker-img" src="assets/kafka_kuru.gif" alt="Kafka kuru-kuru GIF" />
-            <span class="sticker-label">Kafka</span>
+          <div class="sticker-card" onclick="triggerJump(this)">
+            <img class="sticker-img tap-jump" src="assets/yae_fox.png" alt="Yae Fox" />
+            <span class="sticker-label">Miko Fox 🐾</span>
           </div>
-          <div class="sticker-card">
-            <img class="sticker-img" src="assets/yae_fox.png" alt="Yae Fox" />
-            <span class="sticker-label">Miko Fox</span>
-          </div>
+        </div>
+        <div class="sticker-card" style="margin-top:10px;" onclick="popEmojis(this, ['✨','✦','✧','🌟'])">
+          <img class="sticker-img" src="assets/kafka_kuru.gif" alt="Kafka kuru-kuru GIF" />
+          <span class="sticker-label">Kafka</span>
         </div>
       </section>
 
@@ -835,19 +881,19 @@
 
     <div id="slide-cute" class="slide-panel">
       <section class="stickers-box">
-        <div class="section-label">✨ Cute Stuff</div>
+        <div class="section-label">✨ Cute Stuff (tap / double-tap!)</div>
         <div class="stickers-row">
-          <div class="sticker-card">
+          <div class="sticker-card" onclick="popEmojis(this, ['✨','✦','✧','🌟','💫'])">
             <img class="sticker-img" src="assets/eimiko_chibi.png" alt="Eimiko chibi" />
-            <span class="sticker-label">Eimiko</span>
+            <span class="sticker-label">Eimiko ✨</span>
           </div>
-          <div class="sticker-card">
+          <div class="sticker-card" onclick="popEmojis(this, ['📖','📚','📝','✨'])">
             <img class="sticker-img" src="assets/ei_book.png" alt="Ei reading" />
-            <span class="sticker-label">Bookworm Ei</span>
+            <span class="sticker-label">Bookworm Ei 📖</span>
           </div>
-          <div class="sticker-card">
+          <div class="sticker-card" onclick="popEmojis(this, ['😭','😢','🥺','💧'])">
             <img class="sticker-img" src="assets/ei_stars.jpg" alt="Starry-eyed Ei" style="width:88px;height:88px;border-radius:14px;object-fit:contain;" />
-            <span class="sticker-label">Sparkle Ei</span>
+            <span class="sticker-label">Sparkle Ei 😭</span>
           </div>
         </div>
         <p style="margin-top:12px;font-size:0.95rem;font-weight:900;color:var(--pink);letter-spacing:0.06em;">
@@ -904,6 +950,32 @@
       document.querySelector('.slide-tab[data-slide="' + name + '"]').classList.add('active');
       document.body.classList.toggle('cute-mode', name === 'cute');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerAnim(card, selector) {
+      const el = card.querySelector(selector);
+      if (!el) return;
+      el.classList.remove('is-active');
+      void el.offsetWidth;
+      el.classList.add('is-active');
+    }
+
+    function triggerSpin(card) { triggerAnim(card, '.tap-rotate'); }
+    function triggerJump(card) { triggerAnim(card, '.tap-jump'); }
+
+    function popEmojis(card, pool) {
+      for (let i = 0; i < 6; i++) {
+        const span = document.createElement('span');
+        span.className = 'pop-emoji';
+        span.textContent = pool[Math.floor(Math.random() * pool.length)];
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.5 - 0.25);
+        const dist = 42 + Math.random() * 34;
+        span.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        span.style.setProperty('--dy', Math.round(Math.sin(angle) * dist - 18) + 'px');
+        span.style.setProperty('--rot', Math.round(Math.random() * 40 - 20) + 'deg');
+        card.appendChild(span);
+        setTimeout(() => span.remove(), 950);
+      }
     }
   </script>
 </body>
