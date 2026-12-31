@@ -19,6 +19,7 @@
       --card-bg: rgba(16, 4, 28, 0.84);
       --ink: #FFF5FA;
       --muted: #E3C7D9;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -27,17 +28,21 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", rounded, sans-serif;
       background:
-        radial-gradient(circle at 82% 10%, rgba(123, 47, 155, 0.35), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(75, 0, 130, 0.42), transparent 50%),
+        radial-gradient(circle at 82% 10%, rgba(123, 47, 155, 0.38), transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(75, 0, 130, 0.45), transparent 50%),
         linear-gradient(165deg, #0A0010 0%, #19042B 48%, #0A0010 100%);
       color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      padding: 28px 14px 48px;
+      padding: 28px 14px 54px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -47,21 +52,21 @@
     .moon {
       position: fixed;
       top: 22px;
-      right: 24px;
+      right: 26px;
       width: 64px;
       height: 64px;
       border-radius: 50%;
       box-shadow: -14px 8px 0 0 var(--pink);
-      filter: drop-shadow(0 0 18px rgba(255, 192, 217, 0.65));
-      opacity: 0.9;
+      filter: drop-shadow(0 0 20px rgba(255, 192, 217, 0.7));
+      opacity: 0.92;
       pointer-events: none;
       z-index: 1;
-      animation: moonFloat 5s ease-in-out infinite;
+      animation: moonFloat 6s ease-in-out infinite;
     }
 
     @keyframes moonFloat {
-      0%, 100% { transform: translateY(0) rotate(-8deg); }
-      50% { transform: translateY(-6px) rotate(-4deg); }
+      0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+      50% { transform: translateY(-8px) rotate(-3deg) scale(1.04); }
     }
 
     /* Falling stars & floating pink sparkles */
@@ -75,12 +80,12 @@
 
     .star {
       position: absolute;
-      top: -20px;
-      width: 3px;
-      height: 22px;
+      top: -30px;
+      width: 2.5px;
+      height: 26px;
       border-radius: 999px;
       background: linear-gradient(to bottom, transparent, var(--pink));
-      opacity: 0.75;
+      opacity: 0.8;
       animation: fall linear infinite;
     }
 
@@ -89,19 +94,39 @@
       color: var(--pink);
       font-size: 14px;
       opacity: 0.6;
-      filter: drop-shadow(0 0 6px rgba(255, 192, 217, 0.8));
+      filter: drop-shadow(0 0 8px rgba(255, 192, 217, 0.85));
       animation: floatSparkle ease-in-out infinite;
     }
 
     @keyframes fall {
       0% { transform: translateY(-40px) translateX(0) rotate(18deg); opacity: 0; }
-      15% { opacity: 0.85; }
-      100% { transform: translateY(110vh) translateX(-90px) rotate(18deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(112vh) translateX(-110px) rotate(18deg); opacity: 0; }
     }
 
     @keyframes floatSparkle {
-      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.35; }
-      50% { transform: translateY(-14px) scale(1.18); opacity: 0.85; }
+      0%, 100% { transform: translateY(0) scale(0.85) rotate(0deg); opacity: 0.35; }
+      50% { transform: translateY(-16px) scale(1.22) rotate(12deg); opacity: 0.92; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pfpPulse {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(255, 192, 217, 0.6), 0 0 42px rgba(123, 47, 155, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(255, 192, 217, 0.85), 0 0 56px rgba(123, 47, 155, 0.65);
+      }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
     }
 
     /* Centered Mobile-First Card */
@@ -109,19 +134,32 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       background: var(--card-bg);
       border: 2px solid rgba(255, 192, 217, 0.42);
-      border-radius: 28px;
+      border-radius: 30px;
       padding: 28px 20px 26px;
       box-shadow:
-        0 0 38px rgba(123, 47, 155, 0.45),
-        0 0 18px rgba(255, 192, 217, 0.16);
-      backdrop-filter: blur(14px);
+        0 0 42px rgba(123, 47, 155, 0.45),
+        0 0 20px rgba(255, 192, 217, 0.16);
+      backdrop-filter: blur(16px);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
+
+    .anim {
+      opacity: 0;
+      animation: fadeUp 0.65s var(--ease) forwards;
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.19s; }
+    .d4 { animation-delay: 0.26s; }
+    .d5 { animation-delay: 0.33s; }
+    .d6 { animation-delay: 0.40s; }
+    .d7 { animation-delay: 0.47s; }
+    .d8 { animation-delay: 0.54s; }
 
     .theme-badge {
       align-self: center;
@@ -130,8 +168,8 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--pink);
-      background: rgba(123, 47, 155, 0.32);
-      border: 1px solid rgba(255, 192, 217, 0.45);
+      background: rgba(123, 47, 155, 0.34);
+      border: 1px solid rgba(255, 192, 217, 0.48);
       padding: 5px 14px;
       border-radius: 999px;
     }
@@ -146,23 +184,26 @@
     }
 
     .pfp-square {
-      width: 132px;
-      height: 132px;
-      border-radius: 22px;
+      width: 136px;
+      height: 136px;
+      border-radius: 24px;
       object-fit: cover;
       border: 3px solid var(--pink);
-      box-shadow:
-        0 0 22px rgba(255, 192, 217, 0.65),
-        0 0 42px rgba(123, 47, 155, 0.5);
+      animation: pfpPulse 3.6s ease-in-out infinite;
+      transition: transform 0.3s var(--ease);
       margin-bottom: 6px;
     }
 
+    .pfp-square:hover {
+      transform: scale(1.04) rotate(-1.5deg);
+    }
+
     .name {
-      font-size: 2rem;
+      font-size: 2.05rem;
       font-weight: 900;
       color: var(--pink);
       letter-spacing: -0.02em;
-      text-shadow: 0 0 14px rgba(255, 192, 217, 0.35);
+      text-shadow: 0 0 16px rgba(255, 192, 217, 0.38);
     }
 
     .subnames {
@@ -183,32 +224,38 @@
     .pill {
       font-size: 0.82rem;
       font-weight: 800;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(75, 0, 130, 0.48);
-      border: 1px solid rgba(255, 192, 217, 0.45);
+      background: rgba(75, 0, 130, 0.5);
+      border: 1px solid rgba(255, 192, 217, 0.48);
       color: var(--pink);
       text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.22s var(--ease), background 0.22s var(--ease), box-shadow 0.22s var(--ease);
     }
 
     .pill:hover {
       transform: translateY(-2px);
-      background: rgba(123, 47, 155, 0.65);
+      background: rgba(123, 47, 155, 0.72);
+      box-shadow: 0 6px 16px rgba(255, 192, 217, 0.22);
     }
 
     /* Warning Box */
     .warning-box {
       border: 2px solid var(--pink);
-      background: linear-gradient(135deg, rgba(255, 192, 217, 0.14), rgba(123, 47, 155, 0.25));
+      background: linear-gradient(135deg, rgba(255, 192, 217, 0.14), rgba(123, 47, 155, 0.26));
       border-radius: 20px;
       padding: 15px 16px;
       text-align: center;
-      box-shadow: 0 0 20px rgba(255, 192, 217, 0.18);
+      box-shadow: 0 0 22px rgba(255, 192, 217, 0.18);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .warning-box:hover {
+      transform: translateY(-2px);
     }
 
     .warning-title {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: var(--pink);
       letter-spacing: 0.04em;
@@ -218,20 +265,26 @@
     .warning-box p {
       font-size: 0.86rem;
       font-weight: 800;
-      line-height: 1.55;
+      line-height: 1.58;
       color: var(--ink);
     }
 
-    /* Bio */
+    /* Bio & Info Boxes */
     .bio-box {
       background: rgba(75, 0, 130, 0.24);
-      border: 1px solid rgba(255, 192, 217, 0.3);
+      border: 1px solid rgba(255, 192, 217, 0.32);
       border-radius: 20px;
       padding: 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .bio-box:hover {
+      border-color: rgba(255, 192, 217, 0.6);
+      transform: translateY(-2px);
     }
 
     .section-label {
@@ -249,14 +302,66 @@
       color: var(--ink);
     }
 
+    /* Fandom & Interests */
+    .fave-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 400px) {
+      .fave-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fave-item {
+      background: rgba(10, 0, 16, 0.52);
+      border: 1px solid rgba(255, 192, 217, 0.3);
+      border-radius: 16px;
+      padding: 11px 12px;
+      text-align: left;
+      transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+
+    .fave-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink);
+    }
+
+    .fave-k {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pink);
+    }
+
+    .fave-v {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
     /* Aesthetic Photo Strip */
-    .mood-photo {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
+    .mood-wrap {
+      overflow: hidden;
       border-radius: 18px;
       border: 2px solid rgba(255, 192, 217, 0.45);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .mood-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .mood-wrap:hover .mood-photo {
+      transform: scale(1.05);
     }
 
     /* Do's & Don'ts */
@@ -277,6 +382,12 @@
       padding: 14px 13px;
       background: rgba(10, 0, 16, 0.55);
       border: 1.5px solid rgba(255, 192, 217, 0.38);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .dnd-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink);
     }
 
     .dnd-box h3 {
@@ -310,6 +421,8 @@
     }
 
     .link-btn {
+      position: relative;
+      overflow: hidden;
       display: block;
       text-align: center;
       text-decoration: none;
@@ -320,12 +433,13 @@
       color: var(--ink);
       background: linear-gradient(135deg, rgba(75, 0, 130, 0.55), rgba(123, 47, 155, 0.45));
       border: 1.5px solid rgba(255, 192, 217, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
     }
 
     .link-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 18px rgba(255, 192, 217, 0.32);
+      box-shadow: 0 8px 20px rgba(255, 192, 217, 0.28);
+      border-color: var(--pink);
     }
 
     .link-btn.primary {
@@ -334,11 +448,28 @@
       border-color: transparent;
     }
 
+    .link-btn.primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: shimmer 3.2s infinite;
+    }
+
     .footer {
       text-align: center;
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -347,23 +478,26 @@
 
   <div class="sky" aria-hidden="true">
     <!-- Falling stars -->
-    <div class="star" style="left: 12%; animation-duration: 4.5s; animation-delay: 0s;"></div>
-    <div class="star" style="left: 28%; animation-duration: 5.8s; animation-delay: 1.3s;"></div>
-    <div class="star" style="left: 49%; animation-duration: 4.2s; animation-delay: 0.6s;"></div>
-    <div class="star" style="left: 68%; animation-duration: 6.1s; animation-delay: 2.1s;"></div>
-    <div class="star" style="left: 86%; animation-duration: 5.0s; animation-delay: 0.9s;"></div>
+    <div class="star" style="left: 8%; animation-duration: 4.4s; animation-delay: 0s;"></div>
+    <div class="star" style="left: 19%; animation-duration: 5.7s; animation-delay: 1.1s;"></div>
+    <div class="star" style="left: 33%; animation-duration: 4.8s; animation-delay: 2.3s;"></div>
+    <div class="star" style="left: 48%; animation-duration: 4.1s; animation-delay: 0.5s;"></div>
+    <div class="star" style="left: 62%; animation-duration: 6.0s; animation-delay: 1.8s;"></div>
+    <div class="star" style="left: 75%; animation-duration: 5.2s; animation-delay: 0.9s;"></div>
+    <div class="star" style="left: 89%; animation-duration: 4.6s; animation-delay: 2.6s;"></div>
     <!-- Floating pink sparkles -->
-    <div class="sparkle" style="top: 16%; left: 10%; animation-duration: 3.8s;">✦</div>
-    <div class="sparkle" style="top: 32%; right: 12%; animation-duration: 4.4s; animation-delay: 0.7s;">✧</div>
-    <div class="sparkle" style="top: 58%; left: 8%; animation-duration: 5.1s; animation-delay: 1.2s;">⋆</div>
-    <div class="sparkle" style="top: 74%; right: 9%; animation-duration: 4.0s; animation-delay: 0.4s;">✦</div>
-    <div class="sparkle" style="top: 88%; left: 22%; animation-duration: 4.7s; animation-delay: 1.5s;">✧</div>
+    <div class="sparkle" style="top: 14%; left: 9%; animation-duration: 3.8s;">✦</div>
+    <div class="sparkle" style="top: 26%; right: 11%; animation-duration: 4.4s; animation-delay: 0.7s;">✧</div>
+    <div class="sparkle" style="top: 44%; left: 6%; animation-duration: 5.0s; animation-delay: 1.1s;">⋆</div>
+    <div class="sparkle" style="top: 58%; right: 8%; animation-duration: 4.2s; animation-delay: 0.4s;">✦</div>
+    <div class="sparkle" style="top: 73%; left: 13%; animation-duration: 4.8s; animation-delay: 1.4s;">✧</div>
+    <div class="sparkle" style="top: 87%; right: 18%; animation-duration: 4.1s; animation-delay: 0.9s;">✦</div>
   </div>
 
   <main class="card">
-    <div class="theme-badge">🌙 Evernight Bambi Diva</div>
+    <div class="theme-badge anim d1">🌙 Evernight Bambi Diva</div>
 
-    <header class="header">
+    <header class="header anim d2">
       <img class="pfp-square" src="assets/carrd_pfp.jpg" alt="Yuki profile picture" />
       <h1 class="name">Yuki</h1>
       <div class="subnames">@yukinaizanami • Queenofdivas</div>
@@ -373,7 +507,7 @@
       </div>
     </header>
 
-    <section class="warning-box">
+    <section class="warning-box anim d3">
       <div class="warning-title">⚠ DM 18+ ONLY</div>
       <p>
         Have Trauma - Plz be kind I am trying<br />
@@ -382,16 +516,37 @@
       </p>
     </section>
 
-    <section class="bio-box">
+    <section class="bio-box anim d4">
       <div class="section-label">✦ About Me</div>
       <p>Goal: Evernight LOTM</p>
       <p>No1 eimiko &amp; kdj x ydh fan</p>
       <p>I am kind, be kind</p>
     </section>
 
-    <img class="mood-photo" src="assets/carrd_banner.jpg" alt="Yuki aesthetic photo" />
+    <section class="fave-grid anim d5">
+      <div class="fave-item">
+        <div class="fave-k">🌙 Favorite Path</div>
+        <div class="fave-v">Evernight Goddess • LOTM</div>
+      </div>
+      <div class="fave-item">
+        <div class="fave-k">🌸 Ships &amp; Fandoms</div>
+        <div class="fave-v">Eimiko • KDJ × YJH</div>
+      </div>
+      <div class="fave-item">
+        <div class="fave-k">🎧 Indie Creator</div>
+        <div class="fave-v">Pookify &amp; StudyPaws</div>
+      </div>
+      <div class="fave-item">
+        <div class="fave-k">✨ Vibe</div>
+        <div class="fave-v">Soft, kind &amp; peaceful</div>
+      </div>
+    </section>
 
-    <section class="dnd-grid">
+    <div class="mood-wrap anim d6">
+      <img class="mood-photo" src="assets/carrd_banner.jpg" alt="Yuki aesthetic photo" />
+    </div>
+
+    <section class="dnd-grid anim d7">
       <div class="dnd-box">
         <h3>🌸 DO</h3>
         <ul>
@@ -412,7 +567,7 @@
       </div>
     </section>
 
-    <section class="links">
+    <section class="links anim d8">
       <a class="link-btn primary" href="index.html">🎵 My Apps (Pookify • Desktop • StudyPaws)</a>
       <a class="link-btn" href="https://en.pronouns.page/@yukinaizanami" target="_blank" rel="noopener">🌸 Pronouns Page (she/her)</a>
       <a class="link-btn" href="https://buymeacoffee.com/yukinaizanami" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
@@ -421,7 +576,7 @@
       <a class="link-btn" href="https://github.com/yukinaizanami" target="_blank" rel="noopener">💻 GitHub</a>
     </section>
 
-    <footer class="footer">
+    <footer class="footer anim d8">
       Evernight Bambi Diva • Yuki (@yukinaizanami)
     </footer>
   </main>

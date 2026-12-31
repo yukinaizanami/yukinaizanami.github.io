@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yukina Izanami — Pookify, Pookify Desktop &amp; StudyPaws</title>
   <meta name="description" content="Apps by Yukina Izanami: Pookify for Android, Pookify Desktop for Linux/Windows/macOS, and StudyPaws focus timer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/pookify.png" />
   <style>
     :root {
       --bg: #0f0a10;
       --bg-soft: #171019;
-      --card: rgba(28, 19, 31, 0.82);
-      --card-border: rgba(255, 179, 217, 0.16);
+      --card: rgba(28, 19, 31, 0.84);
+      --card-border: rgba(255, 179, 217, 0.18);
       --ink: #fdf4f8;
       --muted: #c7b0be;
       --sakura: #ff8ec6;
       --sakura-2: #ffc2e2;
       --amber: #ffb86c;
       --lavender: #c4b5fd;
-      --mint: #86efac;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -27,8 +30,12 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
         radial-gradient(900px 500px at 15% -10%, rgba(255, 142, 198, 0.18), transparent 60%),
         radial-gradient(800px 500px at 85% 0%, rgba(196, 181, 253, 0.14), transparent 60%),
@@ -37,10 +44,54 @@
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.6;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Soft floating sakura petals */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      width: 11px;
+      height: 15px;
+      border-radius: 60% 40% 60% 40%;
+      background: radial-gradient(circle at 30% 30%, #ffd8ec, #ff8ec6);
+      opacity: 0.38;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% { transform: translateY(-30px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(110vh) translateX(75px) rotate(260deg); opacity: 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim {
+      opacity: 0;
+      animation: fadeUp 0.65s var(--ease) forwards;
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.25s; }
+    .d4 { animation-delay: 0.35s; }
+
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 1060px;
       margin: 0 auto;
       padding: 48px 20px 64px;
@@ -52,7 +103,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 18px;
+      gap: 16px;
       padding: 40px 24px;
       border-radius: 28px;
       background: var(--card);
@@ -64,12 +115,17 @@
 
     .pfp-wrap {
       position: relative;
-      width: 132px;
-      height: 132px;
+      width: 134px;
+      height: 134px;
       border-radius: 50%;
       padding: 4px;
       background: linear-gradient(135deg, var(--sakura), var(--lavender), var(--amber));
-      box-shadow: 0 12px 32px rgba(255, 142, 198, 0.28);
+      box-shadow: 0 12px 32px rgba(255, 142, 198, 0.3);
+      transition: transform 0.35s var(--ease);
+    }
+
+    .pfp-wrap:hover {
+      transform: scale(1.05);
     }
 
     .pfp {
@@ -82,42 +138,43 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 4vw, 2.5rem);
-      font-weight: 800;
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 900;
       letter-spacing: -0.03em;
     }
 
     .handle {
       color: var(--sakura-2);
       font-size: 0.98rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-top: -10px;
     }
 
     .bio {
-      max-width: 620px;
+      max-width: 650px;
       color: var(--muted);
       font-size: 1rem;
+      font-weight: 600;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
+      gap: 11px;
       margin-top: 6px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       padding: 11px 20px;
       border-radius: 999px;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.92rem;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--ink);
       background: rgba(255, 255, 255, 0.06);
@@ -125,18 +182,19 @@
 
     .btn:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.12);
     }
 
-    .btn-coffee {
+    .btn-carrd {
       background: linear-gradient(135deg, #ffb86c, #ff8ec6);
       color: #190d16;
       border-color: transparent;
-      box-shadow: 0 10px 24px rgba(255, 142, 198, 0.25);
+      box-shadow: 0 10px 24px rgba(255, 142, 198, 0.28);
     }
 
-    .btn-coffee:hover {
+    .btn-carrd:hover {
       background: linear-gradient(135deg, #ffc482, #ff9fd0);
+      box-shadow: 0 12px 28px rgba(255, 142, 198, 0.38);
     }
 
     .btn-discord {
@@ -151,8 +209,8 @@
 
     /* Section Header */
     .section-title {
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-size: 1.38rem;
+      font-weight: 900;
       letter-spacing: -0.02em;
       margin-bottom: 18px;
       display: flex;
@@ -182,18 +240,19 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       padding: 24px;
       border-radius: 24px;
       background: var(--card);
       border: 1px solid var(--card-border);
       backdrop-filter: blur(16px);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.26s var(--ease), border-color 0.26s var(--ease), box-shadow 0.26s var(--ease);
     }
 
     .app-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 142, 198, 0.42);
+      transform: translateY(-5px);
+      border-color: rgba(255, 142, 198, 0.46);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
     .app-head {
@@ -214,32 +273,51 @@
 
     .app-name {
       font-size: 1.22rem;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: -0.02em;
     }
 
     .app-plat {
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--sakura-2);
       margin-top: 2px;
     }
 
     .app-desc {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       line-height: 1.55;
+      margin-top: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      opacity: 0.9;
+    }
+
+    .feature-list li::before {
+      content: "✦ ";
+      color: var(--sakura);
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
+      margin-bottom: 14px;
     }
 
     .tag {
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
@@ -250,7 +328,7 @@
     .app-links {
       display: flex;
       gap: 10px;
-      padding-top: 6px;
+      padding-top: 4px;
     }
 
     .app-links a {
@@ -259,9 +337,13 @@
       padding: 10px 12px;
       border-radius: 12px;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.85rem;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: transform 0.2s var(--ease), filter 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .app-links a:hover {
+      transform: translateY(-1px);
     }
 
     .link-primary {
@@ -270,7 +352,7 @@
     }
 
     .link-primary:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.07);
     }
 
     .link-secondary {
@@ -286,7 +368,7 @@
     /* Info & Socials Card */
     .info-card {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
       padding: 24px;
       border-radius: 24px;
@@ -305,12 +387,13 @@
       border: 1px solid rgba(255, 255, 255, 0.07);
       text-decoration: none;
       color: var(--ink);
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.22s var(--ease), background 0.22s var(--ease), border-color 0.22s var(--ease);
     }
 
     .info-item:hover {
+      transform: translateY(-2px);
       background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 142, 198, 0.35);
+      border-color: rgba(255, 142, 198, 0.38);
     }
 
     .info-label {
@@ -318,12 +401,12 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--sakura-2);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .info-value {
-      font-size: 0.96rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 800;
       word-break: break-word;
     }
 
@@ -332,22 +415,38 @@
       color: var(--muted);
       font-size: 0.85rem;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="petals" aria-hidden="true">
+    <div class="petal" style="left: 10%; animation-duration: 11s; animation-delay: 0s;"></div>
+    <div class="petal" style="left: 28%; animation-duration: 14s; animation-delay: 2s;"></div>
+    <div class="petal" style="left: 48%; animation-duration: 12s; animation-delay: 4s;"></div>
+    <div class="petal" style="left: 68%; animation-duration: 15s; animation-delay: 1s;"></div>
+    <div class="petal" style="left: 86%; animation-duration: 13s; animation-delay: 3s;"></div>
+  </div>
+
   <main class="container">
     <!-- Profile / Creator Header -->
-    <section class="hero">
+    <section class="hero anim d1">
       <div class="pfp-wrap">
         <img class="pfp" src="assets/pfp.jpg" alt="Yukina Izanami profile photo" />
       </div>
       <h1>Yukina Izanami</h1>
-      <p class="handle">@yukinaizanami</p>
+      <p class="handle">@yukinaizanami • Yuki</p>
       <p class="bio">
         Indie developer building free, libre, Sakura-themed music &amp; focus apps for Android, Linux, Windows, and macOS.
       </p>
       <div class="actions">
-        <a class="btn btn-coffee" href="carrd.html">
+        <a class="btn btn-carrd" href="carrd.html">
           🌙 My Carrd (Evernight Bambi Diva)
         </a>
         <a class="btn" href="https://buymeacoffee.com/yukinaizanami" target="_blank" rel="noopener">
@@ -366,8 +465,8 @@
     </section>
 
     <!-- 3 Apps -->
-    <h2 class="section-title"><span>✦</span> My Apps</h2>
-    <section class="apps-grid">
+    <h2 class="section-title anim d2"><span>✦</span> My Apps</h2>
+    <section class="apps-grid anim d2">
       <!-- 1. Pookify -->
       <article class="app-card">
         <div>
@@ -375,15 +474,20 @@
             <img class="app-icon" src="assets/pookify.png" alt="Pookify icon" />
             <div>
               <div class="app-name">Pookify</div>
-              <div class="app-plat">Android • GPL-3.0</div>
+              <div class="app-plat">Android • v0.0.12 • GPL-3.0</div>
             </div>
           </div>
-          <p class="app-desc" style="margin-top: 14px;">
-            Sakura-themed music player with Poweramp-inspired 32-band EQ, Hi-Res USB DAC &amp; Fidelity/SP Score, legal local FLAC mode, In-Device &amp; External Song + Rhythm recognition, Spotify ID import, and Discord Rich Presence.
+          <p class="app-desc">
+            Sakura-themed music player built for audiophiles and everyday listening without ads or paywalls.
           </p>
+          <ul class="feature-list">
+            <li>Poweramp-inspired 32-band EQ &amp; Hi-Res USB DAC</li>
+            <li>In-Device &amp; External Song + Rhythm recognition</li>
+            <li>Spotify ID import, local FLAC &amp; Discord RPC</li>
+          </ul>
         </div>
         <div>
-          <div class="tags" style="margin-bottom: 14px;">
+          <div class="tags">
             <span class="tag">32-Band EQ</span>
             <span class="tag">Song &amp; Rhythm ID</span>
             <span class="tag">Discord RPC</span>
@@ -405,12 +509,17 @@
               <div class="app-plat">Linux • Windows • macOS</div>
             </div>
           </div>
-          <p class="app-desc" style="margin-top: 14px;">
-            Native desktop music player (.AppImage, .deb, .tar.gz, .exe, .dmg) with Poweramp-style DAC recognition, 32-band EQ, progressive acoustic song recognition, Spotify ID cache, and Discord Rich Presence.
+          <p class="app-desc">
+            Native desktop companion (.AppImage, .deb, .tar.gz, .exe, .dmg) with full Pookify parity.
           </p>
+          <ul class="feature-list">
+            <li>Poweramp-style DAC recognition &amp; 32-band EQ</li>
+            <li>Progressive Shazam acoustic song recognition</li>
+            <li>Spotify ID cache &amp; Discord Rich Presence</li>
+          </ul>
         </div>
         <div>
-          <div class="tags" style="margin-bottom: 14px;">
+          <div class="tags">
             <span class="tag">AppImage / EXE / DMG</span>
             <span class="tag">Hi-Res DAC</span>
             <span class="tag">Shazam Engine</span>
@@ -432,12 +541,17 @@
               <div class="app-plat">Android • Linux • Windows</div>
             </div>
           </div>
-          <p class="app-desc" style="margin-top: 14px;">
-            A cozy, offline-first focus timer with a built-in ad-free lo-fi synth studio, break-only group study rooms, and a little pet buddy to keep you company. Completely free, libre, and zero ads or tracking.
+          <p class="app-desc">
+            Cozy, offline-first focus timer with zero ads, zero tracking, and no subscription paywalls.
           </p>
+          <ul class="feature-list">
+            <li>Built-in ad-free lo-fi &amp; ambient synth studio</li>
+            <li>Break-only group study rooms</li>
+            <li>Cute pet buddy to keep you company</li>
+          </ul>
         </div>
         <div>
-          <div class="tags" style="margin-bottom: 14px;">
+          <div class="tags">
             <span class="tag">Focus Timer</span>
             <span class="tag">Lo-Fi Synth</span>
             <span class="tag">Pet Buddy</span>
@@ -451,8 +565,12 @@
     </section>
 
     <!-- Support & Socials -->
-    <h2 class="section-title"><span>✦</span> Support &amp; Socials</h2>
-    <section class="info-card">
+    <h2 class="section-title anim d3"><span>✦</span> Support &amp; Socials</h2>
+    <section class="info-card anim d3">
+      <a class="info-item" href="carrd.html">
+        <span class="info-label">Personal Carrd</span>
+        <span class="info-value">Evernight Bambi Diva 🌙</span>
+      </a>
       <a class="info-item" href="https://buymeacoffee.com/yukinaizanami" target="_blank" rel="noopener">
         <span class="info-label">Buy Me a Coffee</span>
         <span class="info-value">buymeacoffee.com/yukinaizanami</span>
@@ -475,7 +593,7 @@
       </a>
     </section>
 
-    <footer>
+    <footer class="anim d4">
       Made with 🌸 by Yukina Izanami • All apps are open-source &amp; free
     </footer>
   </main>
