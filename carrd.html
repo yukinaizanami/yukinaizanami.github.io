@@ -48,14 +48,7 @@
       transition: background 0.45s var(--ease);
     }
 
-    body.plain-bg {
-      background:
-        radial-gradient(circle at 82% 10%, rgba(123, 47, 155, 0.38), transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(75, 0, 130, 0.45), transparent 50%),
-        linear-gradient(165deg, #0A0010 0%, #19042B 48%, #0A0010 100%);
-    }
-
-    body:not(.plain-bg) .card {
+    .card {
       background: rgba(16, 4, 28, 0.72);
       backdrop-filter: blur(10px);
     }
@@ -948,7 +941,6 @@
       document.querySelectorAll('.slide-tab').forEach(t => t.classList.remove('active'));
       document.getElementById('slide-' + name).classList.add('active');
       document.querySelector('.slide-tab[data-slide="' + name + '"]').classList.add('active');
-      document.body.classList.toggle('plain-bg', name === 'cute');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
