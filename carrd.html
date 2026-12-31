@@ -525,8 +525,8 @@
     /* Slide Switcher */
     .slide-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       background: rgba(10, 0, 16, 0.55);
       padding: 6px;
       border-radius: 999px;
@@ -537,13 +537,16 @@
       border: none;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 9px 12px;
+      padding: 9px 6px;
       border-radius: 999px;
       color: var(--muted);
       background: transparent;
       transition: all 0.28s var(--ease);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .slide-tab.active {
@@ -651,7 +654,8 @@
 
     <nav class="slide-tabs anim d1" aria-label="Carrd pages">
       <button class="slide-tab active" data-slide="profile" onclick="showSlide('profile')">🌙 Profile</button>
-      <button class="slide-tab" data-slide="more" onclick="showSlide('more')">🌸 More About Me</button>
+      <button class="slide-tab" data-slide="more" onclick="showSlide('more')">🌸 More</button>
+      <button class="slide-tab" data-slide="cute" onclick="showSlide('cute')">✨ Cute Stuff</button>
     </nav>
 
     <div id="slide-profile" class="slide-panel active">
@@ -810,7 +814,66 @@
       </section>
 
       <section class="links">
+        <button class="link-btn primary" style="cursor:pointer;font-family:inherit;" onclick="showSlide('cute')">✨ Next Slide: Cute Stuff →</button>
+        <button class="link-btn" style="cursor:pointer;font-family:inherit;" onclick="showSlide('profile')">← Back to Profile</button>
+        <a class="link-btn" href="index.html">🎵 My Apps (Pookify • Desktop • StudyPaws)</a>
+      </section>
+    </div>
+
+    <div id="slide-cute" class="slide-panel">
+      <section class="stickers-box">
+        <div class="section-label">✨ Cute Stuff</div>
+        <div class="stickers-row">
+          <div class="sticker-card">
+            <img class="sticker-img" src="assets/eimiko_chibi.png" alt="Eimiko chibi" />
+            <span class="sticker-label">Eimiko</span>
+          </div>
+          <div class="sticker-card">
+            <img class="sticker-img" src="assets/ei_book.png" alt="Ei reading" />
+            <span class="sticker-label">Bookworm Ei</span>
+          </div>
+          <div class="sticker-card">
+            <img class="sticker-img" src="assets/ei_stars.jpg" alt="Starry-eyed Ei" style="border-radius:12px;object-fit:cover;" />
+            <span class="sticker-label">Sparkle Ei</span>
+          </div>
+        </div>
+        <p style="margin-top:12px;font-size:0.95rem;font-weight:900;color:var(--pink);letter-spacing:0.06em;">
+          miau miau miau 🐾
+        </p>
+      </section>
+
+      <section class="about-card">
+        <div class="section-label">📚 Favorite Thinkers &amp; Books</div>
+        <div class="chip-wrap">
+          <span class="chip">🖤 Friedrich Nietzsche</span>
+          <span class="chip">♟️ Robert Greene</span>
+          <span class="chip">📖 The Concise Laws of Human Nature</span>
+          <span class="chip">🌌 Beyond Good and Evil</span>
+        </div>
+      </section>
+
+      <section class="about-card">
+        <div class="section-label">💻 ThinkPads &amp; My 3 Devices</div>
+        <p style="font-size:0.88rem;font-weight:700;color:var(--ink);">I love ThinkPads! My daily gear:</p>
+        <div class="chip-wrap">
+          <span class="chip">🖤 ThinkPad T14 Gen 2 • 32 GB</span>
+          <span class="chip">✨ ThinkPad X1 Carbon</span>
+          <span class="chip">🐧 ASUS 3rd Gen • Debian • 16 GB</span>
+        </div>
+      </section>
+
+      <section class="about-card">
+        <div class="section-label">📱 OS &amp; Distros</div>
+        <div class="chip-wrap">
+          <span class="chip">📱 LineageOS (LOS) on Mobile A21</span>
+          <span class="chip">🍥 Debian</span>
+          <span class="chip">🌸 Eimiko-OS (Arch-based)</span>
+        </div>
+      </section>
+
+      <section class="links">
         <button class="link-btn primary" style="cursor:pointer;font-family:inherit;" onclick="showSlide('profile')">← Back to Profile</button>
+        <button class="link-btn" style="cursor:pointer;font-family:inherit;" onclick="showSlide('more')">🌸 Back to More About Me</button>
         <a class="link-btn" href="index.html">🎵 My Apps (Pookify • Desktop • StudyPaws)</a>
       </section>
     </div>
