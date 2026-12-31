@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yukina Izanami — Pookify, Pookify Desktop &amp; StudyPaws</title>
+  <meta name="description" content="Apps by Yukina Izanami: Pookify for Android, Pookify Desktop for Linux/Windows/macOS, and StudyPaws focus timer." />
+  <link rel="icon" type="image/png" href="assets/pookify.png" />
+  <style>
+    :root {
+      --bg: #0f0a10;
+      --bg-soft: #171019;
+      --card: rgba(28, 19, 31, 0.82);
+      --card-border: rgba(255, 179, 217, 0.16);
+      --ink: #fdf4f8;
+      --muted: #c7b0be;
+      --sakura: #ff8ec6;
+      --sakura-2: #ffc2e2;
+      --amber: #ffb86c;
+      --lavender: #c4b5fd;
+      --mint: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(255, 142, 198, 0.18), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(196, 181, 253, 0.14), transparent 60%),
+        radial-gradient(700px 500px at 50% 100%, rgba(255, 184, 108, 0.1), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    /* Profile Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      padding: 40px 24px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 40px;
+    }
+
+    .pfp-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--sakura), var(--lavender), var(--amber));
+      box-shadow: 0 12px 32px rgba(255, 142, 198, 0.28);
+    }
+
+    .pfp {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: var(--bg-soft);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .handle {
+      color: var(--sakura-2);
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-top: -10px;
+    }
+
+    .bio {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .btn-coffee {
+      background: linear-gradient(135deg, #ffb86c, #ff8ec6);
+      color: #190d16;
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(255, 142, 198, 0.25);
+    }
+
+    .btn-coffee:hover {
+      background: linear-gradient(135deg, #ffc482, #ff9fd0);
+    }
+
+    .btn-discord {
+      background: rgba(88, 101, 242, 0.22);
+      border-color: rgba(88, 101, 242, 0.45);
+      color: #e2e6ff;
+    }
+
+    .btn-discord:hover {
+      background: rgba(88, 101, 242, 0.34);
+    }
+
+    /* Section Header */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span {
+      color: var(--sakura);
+    }
+
+    /* Apps Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 900px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 142, 198, 0.42);
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .app-name {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .app-plat {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--sakura-2);
+      margin-top: 2px;
+    }
+
+    .app-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .app-links {
+      display: flex;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .app-links a {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-primary {
+      background: linear-gradient(135deg, var(--sakura), #d977c8);
+      color: #160913;
+    }
+
+    .link-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .link-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .link-secondary:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    /* Info & Socials Card */
+    .info-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      margin-bottom: 32px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .info-item:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 142, 198, 0.35);
+    }
+
+    .info-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sakura-2);
+      font-weight: 700;
+    }
+
+    .info-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Profile / Creator Header -->
+    <section class="hero">
+      <div class="pfp-wrap">
+        <img class="pfp" src="assets/pfp.jpg" alt="Yukina Izanami profile photo" />
+      </div>
+      <h1>Yukina Izanami</h1>
+      <p class="handle">@yukinaizanami</p>
+      <p class="bio">
+        Indie developer building free, libre, Sakura-themed music &amp; focus apps for Android, Linux, Windows, and macOS.
+      </p>
+      <div class="actions">
+        <a class="btn btn-coffee" href="https://buymeacoffee.com/yukinaizanami" target="_blank" rel="noopener">
+          ☕ Buy Me a Coffee
+        </a>
+        <a class="btn btn-discord" href="https://discord.gg/jstD5Xfpen" target="_blank" rel="noopener">
+          💬 Support (Discord)
+        </a>
+        <a class="btn" href="https://github.com/yukinaizanami" target="_blank" rel="noopener">
+          💻 GitHub
+        </a>
+        <a class="btn" href="https://www.instagram.com/yukinaizanami" target="_blank" rel="noopener">
+          📸 Instagram
+        </a>
+      </div>
+    </section>
+
+    <!-- 3 Apps -->
+    <h2 class="section-title"><span>✦</span> My Apps</h2>
+    <section class="apps-grid">
+      <!-- 1. Pookify -->
+      <article class="app-card">
+        <div>
+          <div class="app-head">
+            <img class="app-icon" src="assets/pookify.png" alt="Pookify icon" />
+            <div>
+              <div class="app-name">Pookify</div>
+              <div class="app-plat">Android • GPL-3.0</div>
+            </div>
+          </div>
+          <p class="app-desc" style="margin-top: 14px;">
+            Sakura-themed music player with Poweramp-inspired 32-band EQ, Hi-Res USB DAC &amp; Fidelity/SP Score, legal local FLAC mode, In-Device &amp; External Song + Rhythm recognition, Spotify ID import, and Discord Rich Presence.
+          </p>
+        </div>
+        <div>
+          <div class="tags" style="margin-bottom: 14px;">
+            <span class="tag">32-Band EQ</span>
+            <span class="tag">Song &amp; Rhythm ID</span>
+            <span class="tag">Discord RPC</span>
+          </div>
+          <div class="app-links">
+            <a class="link-primary" href="https://github.com/yukinaizanami/Pookify/releases/latest" target="_blank" rel="noopener">Download APK</a>
+            <a class="link-secondary" href="https://github.com/yukinaizanami/Pookify" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Pookify Desktop -->
+      <article class="app-card">
+        <div>
+          <div class="app-head">
+            <img class="app-icon" src="assets/pookify.png" alt="Pookify Desktop icon" />
+            <div>
+              <div class="app-name">Pookify Desktop</div>
+              <div class="app-plat">Linux • Windows • macOS</div>
+            </div>
+          </div>
+          <p class="app-desc" style="margin-top: 14px;">
+            Native desktop music player (.AppImage, .deb, .tar.gz, .exe, .dmg) with Poweramp-style DAC recognition, 32-band EQ, progressive acoustic song recognition, Spotify ID cache, and Discord Rich Presence.
+          </p>
+        </div>
+        <div>
+          <div class="tags" style="margin-bottom: 14px;">
+            <span class="tag">AppImage / EXE / DMG</span>
+            <span class="tag">Hi-Res DAC</span>
+            <span class="tag">Shazam Engine</span>
+          </div>
+          <div class="app-links">
+            <a class="link-primary" href="https://github.com/yukinaizanami/Pookify-Desktop/releases/latest" target="_blank" rel="noopener">Download</a>
+            <a class="link-secondary" href="https://github.com/yukinaizanami/Pookify-Desktop" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. StudyPaws -->
+      <article class="app-card">
+        <div>
+          <div class="app-head">
+            <img class="app-icon" src="assets/studypaws.png" alt="StudyPaws icon" />
+            <div>
+              <div class="app-name">StudyPaws</div>
+              <div class="app-plat">Android • Linux • Windows</div>
+            </div>
+          </div>
+          <p class="app-desc" style="margin-top: 14px;">
+            A cozy, offline-first focus timer with a built-in ad-free lo-fi synth studio, break-only group study rooms, and a little pet buddy to keep you company. Completely free, libre, and zero ads or tracking.
+          </p>
+        </div>
+        <div>
+          <div class="tags" style="margin-bottom: 14px;">
+            <span class="tag">Focus Timer</span>
+            <span class="tag">Lo-Fi Synth</span>
+            <span class="tag">Pet Buddy</span>
+          </div>
+          <div class="app-links">
+            <a class="link-primary" href="https://github.com/yukinaizanami/StudyPaws/releases/latest" target="_blank" rel="noopener">Download</a>
+            <a class="link-secondary" href="https://github.com/yukinaizanami/StudyPaws" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Support & Socials -->
+    <h2 class="section-title"><span>✦</span> Support &amp; Socials</h2>
+    <section class="info-card">
+      <a class="info-item" href="https://buymeacoffee.com/yukinaizanami" target="_blank" rel="noopener">
+        <span class="info-label">Buy Me a Coffee</span>
+        <span class="info-value">buymeacoffee.com/yukinaizanami</span>
+      </a>
+      <a class="info-item" href="https://discord.gg/jstD5Xfpen" target="_blank" rel="noopener">
+        <span class="info-label">Support (Discord)</span>
+        <span class="info-value">discord.gg/jstD5Xfpen</span>
+      </a>
+      <a class="info-item" href="https://github.com/yukinaizanami" target="_blank" rel="noopener">
+        <span class="info-label">GitHub</span>
+        <span class="info-value">github.com/yukinaizanami</span>
+      </a>
+      <a class="info-item" href="https://www.instagram.com/yukinaizanami" target="_blank" rel="noopener">
+        <span class="info-label">Instagram</span>
+        <span class="info-value">@yukinaizanami</span>
+      </a>
+    </section>
+
+    <footer>
+      Made with 🌸 by Yukina Izanami • All apps are open-source &amp; free
+    </footer>
+  </main>
+</body>
+</html>
