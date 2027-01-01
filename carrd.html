@@ -524,6 +524,192 @@
       box-shadow: 0 8px 20px rgba(255, 192, 217, 0.25);
     }
 
+    /* Music Slide Showcase Animations */
+    .music-pic {
+      width: 88px;
+      height: 88px;
+      border-radius: 16px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pride-card {
+      animation: prideGlow 3.2s ease-in-out infinite;
+    }
+
+    .pride-img {
+      animation: heartBeatImg 2.4s ease-in-out infinite;
+    }
+
+    @keyframes prideGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 142, 198, 0.25); border-color: rgba(255, 192, 217, 0.45); }
+      50% { box-shadow: 0 0 22px rgba(255, 184, 108, 0.38), 0 0 12px rgba(196, 181, 253, 0.35); border-color: #ff8ec6; }
+    }
+
+    @keyframes heartBeatImg {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.06); }
+      32% { transform: scale(0.98); }
+      48% { transform: scale(1.04); }
+    }
+
+    .pride-float {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 16px;
+      pointer-events: none;
+      animation: floatFlag 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatFlag {
+      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-7px) rotate(8deg) scale(1.16); }
+    }
+
+    .crown-stage {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      padding-top: 10px;
+    }
+
+    .crown-badge {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      z-index: 4;
+      filter: drop-shadow(0 0 8px rgba(255, 215, 100, 0.85));
+      animation: crownFloat 2.1s ease-in-out infinite;
+    }
+
+    @keyframes crownFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0) rotate(-6deg) scale(1); }
+      50% { transform: translateX(-50%) translateY(-6px) rotate(6deg) scale(1.14); }
+    }
+
+    .crown-img {
+      border: 1.5px solid rgba(255, 214, 120, 0.65);
+      animation: royalShimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes royalShimmer {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 12px rgba(255, 214, 120, 0.25); }
+      50% { transform: scale(1.04); box-shadow: 0 0 22px rgba(255, 214, 120, 0.52); }
+    }
+
+    .gyro-stage {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 8px;
+    }
+
+    .gyro-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #7efce0;
+      box-shadow: 0 0 18px rgba(126, 252, 224, 0.35);
+      background: #fff;
+    }
+
+    .gyro-spin {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      animation: jojoGyroSpin 5.5s linear infinite;
+    }
+
+    .gyro-spin.is-active {
+      animation: jojoGyroTurbo 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    @keyframes jojoGyroSpin {
+      0% { transform: perspective(360px) rotate(0deg) rotateY(0deg); }
+      50% { transform: perspective(360px) rotate(180deg) rotateY(22deg) scale(1.03); }
+      100% { transform: perspective(360px) rotate(360deg) rotateY(0deg); }
+    }
+
+    @keyframes jojoGyroTurbo {
+      0% { transform: perspective(360px) rotate(0deg) scale(1); }
+      50% { transform: perspective(360px) rotate(540deg) rotateY(35deg) scale(1.1); }
+      100% { transform: perspective(360px) rotate(1080deg) scale(1); }
+    }
+
+    .headphone-badge {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      font-size: 20px;
+      z-index: 5;
+      filter: drop-shadow(0 0 8px rgba(255, 142, 198, 0.8));
+      animation: headphoneBeat 0.9s ease-in-out infinite;
+    }
+
+    @keyframes headphoneBeat {
+      0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+      50% { transform: translateX(-50%) translateY(-4px) scale(1.18); }
+    }
+
+    .music-note {
+      position: absolute;
+      font-size: 14px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .music-note.n1 {
+      top: 12px;
+      right: 2px;
+      animation: noteRise 1.8s ease-in-out infinite;
+    }
+
+    .music-note.n2 {
+      bottom: 8px;
+      left: 2px;
+      animation: noteRise 2.1s ease-in-out infinite 0.7s;
+    }
+
+    @keyframes noteRise {
+      0%, 100% { opacity: 0.45; transform: translateY(0) rotate(-10deg); }
+      50% { opacity: 1; transform: translateY(-9px) rotate(12deg) scale(1.15); }
+    }
+
+    .author-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .author-yae {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(255, 192, 217, 0.35));
+      animation: floatFlag 3s ease-in-out infinite;
+    }
+
+    .footer-author {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .footer-yae {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(255, 192, 217, 0.35));
+    }
+
     .sticker-img {
       width: 100%;
       height: 88px;
@@ -797,7 +983,6 @@
       <div class="pills">
         <a class="pill pill-pronouns" href="https://en.pronouns.page/@yukinaizanami" target="_blank" rel="noopener">🌸 Pronouns: she/her • Pronouns Page ✨↗</a>
         <span class="pill">🎀 Bambi Demi Femme Lesbian</span>
-        <span class="pill">🖤 Loves Goth</span>
       </div>
       <p class="pronoun-hint">👆💖 Click <strong>she/her</strong> above to know more about my pronouns!</p>
     </header>
@@ -835,7 +1020,7 @@
       </div>
       <div class="fave-item">
         <div class="fave-k">✨ Vibe</div>
-        <div class="fave-v">Loves Goth • Soft, kind &amp; peaceful</div>
+        <div class="fave-v">Soft, kind &amp; peaceful</div>
       </div>
     </section>
 
@@ -1004,6 +1189,35 @@
         </div>
       </section>
 
+      <section class="stickers-box">
+        <div class="section-label">✨ Music Vibes (tap for animations!)</div>
+        <div class="stickers-row">
+          <div class="sticker-card pride-card" id="prideMusicCard" onclick="popEmojis(this, ['💖','💗','🏳️‍🌈','🏳️‍⚧️','💕','🌈'])">
+            <span class="pride-float" aria-hidden="true">🏳️‍🌈💗</span>
+            <img class="music-pic pride-img" src="assets/music_pride.jpg" alt="Eimiko love & pride" loading="lazy" decoding="async" />
+            <span class="sticker-label">Love &amp; Pride 🏳️‍🌈</span>
+          </div>
+          <div class="sticker-card" onclick="popEmojis(this, ['👑','✨','💎','🌟','💖'])">
+            <div class="crown-stage">
+              <span class="crown-badge" aria-hidden="true">👑</span>
+              <img class="music-pic crown-img" src="assets/music_crown.jpg" alt="Yae crown" loading="lazy" decoding="async" />
+            </div>
+            <span class="sticker-label">Crown Queen 👑</span>
+          </div>
+          <div class="sticker-card" onclick="triggerGyroSpin(this)">
+            <div class="gyro-stage">
+              <span class="headphone-badge" aria-hidden="true">🎧</span>
+              <span class="music-note n1" aria-hidden="true">🎵</span>
+              <span class="music-note n2" aria-hidden="true">🎶</span>
+              <div class="gyro-ring">
+                <img class="gyro-spin" src="assets/music_gyro.png" alt="Gyro spin music vibes" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <span class="sticker-label">Gyro Spin 🎧</span>
+          </div>
+        </div>
+      </section>
+
       <section class="about-card">
         <div class="section-label">🎧 Music Players I Use</div>
         <div class="chip-wrap">
@@ -1044,7 +1258,10 @@
       </section>
 
       <section class="about-card">
-        <div class="section-label">📚 Favorite Thinkers &amp; Books</div>
+        <div class="author-head">
+          <div class="section-label">📚 Favorite Thinkers &amp; Books</div>
+          <img class="author-yae" src="assets/yae_logo.png" alt="Yae Miko chibi logo" loading="lazy" decoding="async" />
+        </div>
         <div class="chip-wrap">
           <span class="chip">🖤 Friedrich Nietzsche</span>
           <span class="chip">♟️ Robert Greene</span>
@@ -1083,17 +1300,33 @@
     </div>
 
     <footer class="footer anim d8">
-      Evernight LOTM &amp; QOD • Yuki (@yukinaizanami)
+      <div class="footer-author">
+        <img class="footer-yae" src="assets/yae_logo.png" alt="Yae Miko logo" loading="lazy" decoding="async" />
+        <span>Evernight LOTM &amp; QOD • Yuki (@yukinaizanami)</span>
+      </div>
     </footer>
   </main>
 
   <script>
+    let prideLoop = null;
     function showSlide(name) {
       document.querySelectorAll('.slide-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.slide-tab').forEach(t => t.classList.remove('active'));
       document.getElementById('slide-' + name).classList.add('active');
       document.querySelector('.slide-tab[data-slide="' + name + '"]').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (prideLoop) { clearInterval(prideLoop); prideLoop = null; }
+      if (name === 'music') {
+        const card = document.getElementById('prideMusicCard');
+        if (card) {
+          popEmojis(card, ['💖','💗','🏳️‍🌈','🏳️‍⚧️','💕','🌈']);
+          prideLoop = setInterval(() => {
+            if (!document.getElementById('slide-music').classList.contains('active')) return;
+            popEmojis(card, ['💖','💗','🏳️‍🌈','🏳️‍⚧️','💕','🌈']);
+          }, 3200);
+        }
+      }
     }
 
     function triggerAnim(card, selector) {
@@ -1106,6 +1339,10 @@
 
     function triggerSpin(card) { triggerAnim(card, '.tap-rotate'); }
     function triggerJump(card) { triggerAnim(card, '.tap-jump'); }
+    function triggerGyroSpin(card) {
+      triggerAnim(card, '.gyro-spin');
+      popEmojis(card, ['🎧','🎵','🎶','🌀','✨']);
+    }
 
     function toggleStare(wrap) {
       const img = document.getElementById('main-pfp');
