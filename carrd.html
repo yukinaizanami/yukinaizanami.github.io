@@ -688,12 +688,67 @@
       gap: 10px;
     }
 
+    .yae-prop-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 64px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
     .author-yae {
       width: 58px;
       height: 58px;
       object-fit: contain;
-      filter: drop-shadow(0 4px 10px rgba(255, 192, 217, 0.35));
-      animation: floatFlag 3s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(255, 192, 217, 0.42));
+      animation: yaeDance 3.2s ease-in-out infinite;
+    }
+
+    .yae-prop-stage:hover .author-yae {
+      transform: scale(1.08);
+    }
+
+    .yae-prop-stage.is-active .author-yae {
+      animation: foxJump 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) !important;
+    }
+
+    @keyframes yaeDance {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    .yae-prop {
+      position: absolute;
+      font-size: 17px;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .yae-prop.book {
+      bottom: 0;
+      left: -2px;
+      animation: propBookBob 2.1s ease-in-out infinite;
+    }
+
+    .yae-prop.lap {
+      bottom: 0;
+      right: -2px;
+      animation: propLapBob 2.4s ease-in-out infinite 0.5s;
+    }
+
+    @keyframes propBookBob {
+      0%, 100% { transform: translateY(0) rotate(-10deg) scale(1); }
+      50% { transform: translateY(-5px) rotate(6deg) scale(1.14); }
+    }
+
+    @keyframes propLapBob {
+      0%, 100% { transform: translateY(0) rotate(8deg) scale(1); }
+      50% { transform: translateY(-5px) rotate(-6deg) scale(1.14); }
     }
 
     .footer-author {
@@ -701,13 +756,15 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      cursor: pointer;
     }
 
     .footer-yae {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
-      filter: drop-shadow(0 2px 8px rgba(255, 192, 217, 0.35));
+      filter: drop-shadow(0 2px 8px rgba(255, 192, 217, 0.4));
+      animation: yaeDance 3.2s ease-in-out infinite;
     }
 
     .sticker-img {
@@ -1260,7 +1317,11 @@
       <section class="about-card">
         <div class="author-head">
           <div class="section-label">📚 Favorite Thinkers &amp; Books</div>
-          <img class="author-yae" src="assets/yae_logo.png" alt="Yae Miko chibi logo" loading="lazy" decoding="async" />
+          <div class="yae-prop-stage" onclick="triggerYaeStage(this, ['📖','📚','💻','🦊','✨'])" title="Tap Yae!">
+            <span class="yae-prop book" aria-hidden="true">📖</span>
+            <span class="yae-prop lap" aria-hidden="true">💻</span>
+            <img class="author-yae" src="assets/yae_logo.png" alt="Yae Miko with book and laptop" loading="lazy" decoding="async" />
+          </div>
         </div>
         <div class="chip-wrap">
           <span class="chip">🖤 Friedrich Nietzsche</span>
@@ -1272,7 +1333,14 @@
       </section>
 
       <section class="about-card">
-        <div class="section-label">💻 ThinkPads &amp; My 3 Devices</div>
+        <div class="author-head">
+          <div class="section-label">💻 ThinkPads &amp; My 3 Devices</div>
+          <div class="yae-prop-stage" onclick="triggerYaeStage(this, ['💻','📖','🐧','🍎','✨'])" title="Tap Yae!">
+            <span class="yae-prop book" aria-hidden="true">📖</span>
+            <span class="yae-prop lap" aria-hidden="true">💻</span>
+            <img class="author-yae" src="assets/yae_logo.png" alt="Yae Miko laptop mascot" loading="lazy" decoding="async" />
+          </div>
+        </div>
         <p style="font-size:0.88rem;font-weight:700;color:var(--ink);">I love ThinkPads! My daily gear:</p>
         <div class="chip-wrap">
           <span class="chip">🖤 ThinkPad T14 Gen 2 • 32 GB • Eimiko-OS</span>
@@ -1300,9 +1368,9 @@
     </div>
 
     <footer class="footer anim d8">
-      <div class="footer-author">
+      <div class="footer-author" onclick="popEmojis(this, ['📖','💻','🦊','🌸','✨'])" style="position:relative;">
         <img class="footer-yae" src="assets/yae_logo.png" alt="Yae Miko logo" loading="lazy" decoding="async" />
-        <span>Evernight LOTM &amp; QOD • Yuki (@yukinaizanami)</span>
+        <span>📖💻 Evernight LOTM &amp; QOD • Yuki (@yukinaizanami)</span>
       </div>
     </footer>
   </main>
@@ -1342,6 +1410,12 @@
     function triggerGyroSpin(card) {
       triggerAnim(card, '.gyro-spin');
       popEmojis(card, ['🎧','🎵','🎶','🌀','✨']);
+    }
+    function triggerYaeStage(stage, pool) {
+      stage.classList.remove('is-active');
+      void stage.offsetWidth;
+      stage.classList.add('is-active');
+      popEmojis(stage, pool);
     }
 
     function toggleStare(wrap) {
