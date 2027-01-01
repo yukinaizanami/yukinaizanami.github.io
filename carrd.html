@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yuki (@yukinaizanami) — Evernight Bambi Diva</title>
-  <meta name="description" content="Evernight Bambi Diva — Yuki / @yukinaizanami / Queenofdivas" />
+  <title>Yuki (@yukinaizanami) — Evernight LOTM &amp; QOD</title>
+  <meta name="description" content="Evernight LOTM &amp; QOD — Yuki / @yukinaizanami / Queenofdivas" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
@@ -650,10 +650,10 @@
     /* Slide Switcher */
     .slide-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       background: rgba(10, 0, 16, 0.55);
-      padding: 6px;
+      padding: 5px;
       border-radius: 999px;
       border: 1.5px solid rgba(255, 192, 217, 0.35);
     }
@@ -662,9 +662,9 @@
       border: none;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 9px 6px;
+      padding: 8px 4px;
       border-radius: 999px;
       color: var(--muted);
       background: transparent;
@@ -776,12 +776,13 @@
   </div>
 
   <main class="card">
-    <div class="theme-badge anim d1">🌙 Evernight Bambi Diva</div>
+    <div class="theme-badge anim d1">🌙 Evernight LOTM &amp; QOD</div>
 
     <nav class="slide-tabs anim d1" aria-label="Carrd pages">
       <button class="slide-tab active" data-slide="profile" onclick="showSlide('profile')">🌙 Profile</button>
       <button class="slide-tab" data-slide="more" onclick="showSlide('more')">🌸 More</button>
-      <button class="slide-tab" data-slide="cute" onclick="showSlide('cute')">✨ Cute Stuff</button>
+      <button class="slide-tab" data-slide="music" onclick="showSlide('music')">🎵 Music</button>
+      <button class="slide-tab" data-slide="cute" onclick="showSlide('cute')">✨ Cute</button>
     </nav>
 
     <div id="slide-profile" class="slide-panel active">
@@ -796,6 +797,7 @@
       <div class="pills">
         <a class="pill pill-pronouns" href="https://en.pronouns.page/@yukinaizanami" target="_blank" rel="noopener">🌸 Pronouns: she/her • Pronouns Page ✨↗</a>
         <span class="pill">🎀 Bambi Demi Femme Lesbian</span>
+        <span class="pill">🖤 Loves Goth</span>
       </div>
       <p class="pronoun-hint">👆💖 Click <strong>she/her</strong> above to know more about my pronouns!</p>
     </header>
@@ -833,7 +835,7 @@
       </div>
       <div class="fave-item">
         <div class="fave-k">✨ Vibe</div>
-        <div class="fave-v">Soft, kind &amp; peaceful</div>
+        <div class="fave-v">Loves Goth • Soft, kind &amp; peaceful</div>
       </div>
     </section>
 
@@ -958,9 +960,55 @@
       </section>
 
       <section class="links">
-        <button class="link-btn primary" style="cursor:pointer;font-family:inherit;" onclick="showSlide('cute')">✨ Next Slide: Cute Stuff →</button>
+        <button class="link-btn primary" style="cursor:pointer;font-family:inherit;" onclick="showSlide('music')">🎵 Next Slide: My Music Box →</button>
+        <button class="link-btn" style="cursor:pointer;font-family:inherit;" onclick="showSlide('cute')">✨ Go to Cute Stuff →</button>
         <button class="link-btn" style="cursor:pointer;font-family:inherit;" onclick="showSlide('profile')">← Back to Profile</button>
         <a class="link-btn" href="index.html">🎵 My Apps (Pookify • Desktop • StudyPaws)</a>
+      </section>
+    </div>
+
+    <div id="slide-music" class="slide-panel">
+      <section class="about-card">
+        <div class="section-label">🎵 Music Box • Genres I Like</div>
+        <p style="font-size:0.88rem;font-weight:700;color:var(--ink);">I love all kinds of music — from cozy pop &amp; indie to goth, punk, and metal:</p>
+        <div class="chip-wrap">
+          <span class="chip">💖 White Girl Pop</span>
+          <span class="chip">🌿 Indie</span>
+          <span class="chip">📼 70s – 80s</span>
+          <span class="chip">🤘 Metal</span>
+          <span class="chip">⚡ Punk</span>
+          <span class="chip">🏳️‍🌈 Queer Music</span>
+          <span class="chip">✨ Pop</span>
+          <span class="chip">🖤 Goth</span>
+          <span class="chip">🎶 &amp; Many More!</span>
+        </div>
+      </section>
+
+      <section class="about-card">
+        <div class="section-label">🌟 Artists &amp; Bands I'm a Fan Of</div>
+        <div class="chip-wrap">
+          <span class="chip">🪲 The Beatles</span>
+          <span class="chip">🖤 Siouxsie and the Banshees</span>
+          <span class="chip">🌈 Pink Floyd</span>
+          <span class="chip">🎸 Nirvana</span>
+          <span class="chip">☁️ Ariana Grande (Ari)</span>
+          <span class="chip">🐺 Arctic Monkeys (AM)</span>
+          <span class="chip">🕺 Michael Jackson (MJ)</span>
+          <span class="chip">💜 Prince</span>
+          <span class="chip">👑 Queen</span>
+          <span class="chip">🕯️ Portishead</span>
+          <span class="chip">🖤 Massive Attack</span>
+          <span class="chip">🎤 Backstreet Boys</span>
+          <span class="chip">⭐ *NSYNC</span>
+          <span class="chip">🎀 Chappell Roan</span>
+        </div>
+      </section>
+
+      <section class="links">
+        <button class="link-btn primary" style="cursor:pointer;font-family:inherit;" onclick="showSlide('cute')">✨ Next Slide: Cute Stuff →</button>
+        <button class="link-btn" style="cursor:pointer;font-family:inherit;" onclick="showSlide('more')">← Back to More About Me</button>
+        <button class="link-btn" style="cursor:pointer;font-family:inherit;" onclick="showSlide('profile')">← Back to Profile</button>
+        <a class="link-btn" href="index.html">🎧 My Music Apps (Pookify • Desktop)</a>
       </section>
     </div>
 
@@ -1019,13 +1067,14 @@
 
       <section class="links">
         <button class="link-btn primary" style="cursor:pointer;font-family:inherit;" onclick="showSlide('profile')">← Back to Profile</button>
+        <button class="link-btn" style="cursor:pointer;font-family:inherit;" onclick="showSlide('music')">🎵 Back to Music Box</button>
         <button class="link-btn" style="cursor:pointer;font-family:inherit;" onclick="showSlide('more')">🌸 Back to More About Me</button>
-        <a class="link-btn" href="index.html">🎵 My Apps (Pookify • Desktop • StudyPaws)</a>
+        <a class="link-btn" href="index.html">🎧 My Apps (Pookify • Desktop • StudyPaws)</a>
       </section>
     </div>
 
     <footer class="footer anim d8">
-      Evernight Bambi Diva • Yuki (@yukinaizanami)
+      Evernight LOTM &amp; QOD • Yuki (@yukinaizanami)
     </footer>
   </main>
 
