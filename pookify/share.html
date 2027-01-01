@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pookify — Universal Playlist Cross-Share</title>
+  <meta name="theme-color" content="#0A0010" />
+  <style>
+    :root {
+      --bg: #0A0010;
+      --surface: #150723;
+      --surface-2: #1E0D32;
+      --pink: #FFC0D9;
+      --accent: #FF6FA9;
+      --purple: #7B2F9B;
+      --text: #FFF5FA;
+      --muted: #CBB2D6;
+      --border: rgba(255, 192, 217, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(123, 47, 155, 0.35), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(255, 111, 169, 0.22), transparent 46%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      padding: 24px 16px 48px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(30, 13, 50, 0.94), rgba(16, 4, 28, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      line-height: 1.15;
+    }
+    .meta {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--pink); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--pink), var(--accent));
+      color: #1A041F;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .card {
+      background: rgba(21, 7, 35, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin: 0 0 12px;
+    }
+    .targets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--pink);
+      color: #19041D;
+      border-color: var(--pink);
+    }
+    .tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 192, 217, 0.08);
+    }
+    .idx {
+      width: 24px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .info { min-width: 0; flex: 1; }
+    .title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .artist {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .open-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 192, 217, 0.14);
+      color: var(--pink);
+      border: 1px solid rgba(255, 192, 217, 0.25);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .open-btn:hover { background: var(--pink); color: #19041D; }
+    .note { color: var(--muted); font-size: 0.82rem; line-height: 1.5; margin-top: 10px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--pink);
+      color: #19041D;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">Pookify Universal Playlist Cross-Share</div>
+      <h1 id="pl-title">Loading playlist…</h1>
+      <div class="meta" id="pl-meta">Reading playlist data from private URL fragment</div>
+      <div class="actions" id="pl-actions"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Open Tracks In Any Music App</div>
+      <div class="targets" id="target-pills"></div>
+      <div class="note" id="target-note">
+        Choose your music app below. Every song links directly to that service (or exact match when resolved), or download CSV/M3U8/XSPF to bulk-import via TuneMyMusic, Soundiiz, SongShift, VLC, or Poweramp.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="tracks-heading">Tracks</div>
+      <div class="tracks" id="track-list"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TARGETS = [
+      { id: "youtube_music", name: "YouTube Music" },
+      { id: "spotify", name: "Spotify" },
+      { id: "apple_music", name: "Apple Music" },
+      { id: "tidal", name: "Tidal" },
+      { id: "deezer", name: "Deezer" },
+      { id: "jiosaavn", name: "JioSaavn" },
+      { id: "gaana", name: "Gaana" },
+      { id: "amazon_music", name: "Amazon Music" },
+      { id: "soundcloud", name: "SoundCloud" },
+      { id: "qobuz", name: "Qobuz" },
+    ];
+
+    let activeTarget = "youtube_music";
+    let playlist = { name: "Pookify Playlist", tracks: [] };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = "none"; }, 2200);
+    }
+
+    function fromBase64Url(str) {
+      const pad = "=".repeat((4 - (str.length % 4)) % 4);
+      const b64 = (str + pad).replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decodePayload() {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (!hash) return null;
+
+      if (hash.startsWith("d1.")) {
+        const rawBytes = fromBase64Url(hash.slice(3));
+        let jsonBytes = rawBytes;
+        if (typeof DecompressionStream !== "undefined") {
+          for (const fmt of ["deflate", "deflate-raw"]) {
+            try {
+              const ds = new DecompressionStream(fmt);
+              const stream = new Blob([rawBytes]).stream().pipeThrough(ds);
+              const ab = await new Response(stream).arrayBuffer();
+              jsonBytes = new Uint8Array(ab);
+              break;
+            } catch (_) {}
+          }
+        }
+        const jsonText = new TextDecoder().decode(jsonBytes);
+        const obj = JSON.parse(jsonText);
+        return {
+          name: obj.n || "Pookify Playlist",
+          tracks: (obj.k || []).map(t => ({
+            title: t.t || "Unknown Track",
+            artist: t.a || "",
+            album: t.al || "",
+            durationSec: Number(t.d || 0),
+            ytId: t.id || "",
+            isrc: t.is || "",
+            sp: t.sp || "",
+            am: t.am || "",
+            dz: t.dz || "",
+            js: t.js || "",
+          })),
+        };
+      }
+
+      if (hash.startsWith("1.")) {
+        const parts = hash.split(".");
+        if (parts.length >= 3) {
+          const name = new TextDecoder().decode(fromBase64Url(parts[1]));
+          const ids = (parts[2].match(/[A-Za-z0-9_-]{11}/g) || []);
+          return {
+            name: name || "Pookify Playlist",
+            tracks: ids.map(id => ({ title: "YouTube Track " + id, artist: "", album: "", durationSec: 0, ytId: id })),
+          };
+        }
+      }
+      return null;
+    }
+
+    function cleanQuery(t) {
+      return [t.artist, t.title].filter(Boolean).join(" ").trim() || t.ytId;
+    }
+
+    function trackUrl(t, target) {
+      const q = encodeURIComponent(cleanQuery(t));
+      switch (target) {
+        case "youtube_music":
+          return t.ytId ? `https://music.youtube.com/watch?v=${t.ytId}` : `https://music.youtube.com/search?q=${q}`;
+        case "spotify":
+          return t.sp || `https://open.spotify.com/search/${q}`;
+        case "apple_music":
+          return t.am || `https://music.apple.com/search?term=${q}`;
+        case "deezer":
+          return t.dz || `https://www.deezer.com/search/${q}`;
+        case "jiosaavn":
+          return t.js || `https://www.jiosaavn.com/search/song/${q}`;
+        case "gaana":
+          return `https://gaana.com/search/${q}`;
+        case "tidal":
+          return `https://listen.tidal.com/search?q=${q}`;
+        case "amazon_music":
+          return `https://music.amazon.com/search/${q}`;
+        case "soundcloud":
+          return `https://soundcloud.com/search/sounds?q=${q}`;
+        case "qobuz":
+          return `https://play.qobuz.com/search?q=${q}`;
+        default:
+          return `https://music.youtube.com/search?q=${q}`;
+      }
+    }
+
+    function safeFilename(name, ext) {
+      const clean = (name || "Playlist").replace(/[\\/:*?"<>|]/g, " ").trim() || "Playlist";
+      return `${clean}.${ext}`;
+    }
+
+    function downloadText(filename, mime, content) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function csvCell(s) {
+      const str = String(s || "");
+      return /[,"\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+    }
+
+    function buildCsv() {
+      const rows = ["Title,Artist,Album,Duration,ISRC,YouTube ID,Target URL"];
+      for (const t of playlist.tracks) {
+        rows.push([
+          t.title,
+          t.artist,
+          t.album,
+          t.durationSec > 0 ? t.durationSec : "",
+          t.isrc,
+          t.ytId,
+          trackUrl(t, activeTarget),
+        ].map(csvCell).join(","));
+      }
+      return rows.join("\r\n");
+    }
+
+    function buildM3u8() {
+      const lines = ["#EXTM3U", `#PLAYLIST:${playlist.name}`];
+      for (const t of playlist.tracks) {
+        const label = [t.artist, t.title].filter(Boolean).join(" - ") || t.title;
+        lines.push(`#EXTINF:${t.durationSec > 0 ? t.durationSec : -1},${label}`);
+        lines.push(trackUrl(t, activeTarget));
+      }
+      return lines.join("\n");
+    }
+
+    function escXml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildXspf() {
+      const trackXml = playlist.tracks.map(t => {
+        const dur = t.durationSec > 0 ? `\n      <duration>${t.durationSec * 1000}</duration>` : "";
+        const alb = t.album ? `\n      <album>${escXml(t.album)}</album>` : "";
+        const art = t.artist ? `\n      <creator>${escXml(t.artist)}</creator>` : "";
+        return `    <track>\n      <title>${escXml(t.title)}</title>${art}${alb}${dur}\n      <location>${escXml(trackUrl(t, activeTarget))}</location>\n    </track>`;
+      }).join("\n");
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<playlist version="1" xmlns="http://xspf.org/ns/0/">\n  <title>${escXml(playlist.name)}</title>\n  <trackList>\n${trackXml}\n  </trackList>\n</playlist>`;
+    }
+
+    function render() {
+      document.getElementById("pl-title").textContent = playlist.name;
+      const totalSec = playlist.tracks.reduce((a, t) => a + (t.durationSec || 0), 0);
+      const mins = Math.round(totalSec / 60);
+      document.getElementById("pl-meta").textContent =
+        `${playlist.tracks.length} tracks` + (mins > 0 ? `  ·  ${mins} min` : "");
+
+      const ytIds = playlist.tracks.map(t => t.ytId).filter(id => /^[A-Za-z0-9_-]{11}$/.test(id));
+      const actions = document.getElementById("pl-actions");
+      actions.innerHTML = "";
+
+      if (ytIds.length > 0) {
+        const pookifyBtn = document.createElement("a");
+        pookifyBtn.className = "btn primary";
+        const packedName = btoa(unescape(encodeURIComponent(playlist.name)))
+          .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        pookifyBtn.href = `https://yukinaizanami.github.io/Pookify/playlist#1.${packedName}.${ytIds.slice(0, 150).join("")}`;
+        pookifyBtn.textContent = "Open in Pookify";
+        actions.appendChild(pookifyBtn);
+
+        const ytBatch = document.createElement("a");
+        ytBatch.className = "btn";
+        ytBatch.target = "_blank";
+        ytBatch.rel = "noopener";
+        ytBatch.href = `https://www.youtube.com/watch_videos?video_ids=${ytIds.slice(0, 50).join(",")}`;
+        ytBatch.textContent = "Play Batch on YouTube" + (ytIds.length > 50 ? " (First 50)" : "");
+        actions.appendChild(ytBatch);
+      }
+
+      const csvBtn = document.createElement("button");
+      csvBtn.className = "btn";
+      csvBtn.textContent = "Export CSV (Spotify / Apple / Tidal / Soundiiz)";
+      csvBtn.onclick = () => downloadText(safeFilename(playlist.name, "csv"), "text/csv;charset=utf-8", buildCsv());
+      actions.appendChild(csvBtn);
+
+      const m3uBtn = document.createElement("button");
+      m3uBtn.className = "btn";
+      m3uBtn.textContent = "Export M3U8 (VLC / Poweramp)";
+      m3uBtn.onclick = () => downloadText(safeFilename(playlist.name, "m3u8"), "audio/x-mpegurl;charset=utf-8", buildM3u8());
+      actions.appendChild(m3uBtn);
+
+      const xspfBtn = document.createElement("button");
+      xspfBtn.className = "btn";
+      xspfBtn.textContent = "Export XSPF";
+      xspfBtn.onclick = () => downloadText(safeFilename(playlist.name, "xspf"), "application/xspf+xml;charset=utf-8", buildXspf());
+      actions.appendChild(xspfBtn);
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "btn";
+      copyBtn.textContent = "Copy Tracklist";
+      copyBtn.onclick = async () => {
+        const lines = playlist.tracks.map(t => cleanQuery(t)).join("\n");
+        await navigator.clipboard.writeText(lines);
+        showToast("Copied " + playlist.tracks.length + " songs");
+      };
+      actions.appendChild(copyBtn);
+
+      const pills = document.getElementById("target-pills");
+      pills.innerHTML = "";
+      TARGETS.forEach(t => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (t.id === activeTarget ? " active" : "");
+        btn.textContent = t.name;
+        btn.onclick = () => { activeTarget = t.id; render(); };
+        pills.appendChild(btn);
+      });
+
+      const list = document.getElementById("track-list");
+      list.innerHTML = "";
+      const targetName = TARGETS.find(t => t.id === activeTarget)?.name || "App";
+      document.getElementById("tracks-heading").textContent = `Tracks (${playlist.tracks.length}) — ${targetName}`;
+      playlist.tracks.forEach((t, i) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `
+          <div class="idx">${i + 1}</div>
+          <div class="info">
+            <div class="title"></div>
+            <div class="artist"></div>
+          </div>
+          <a class="open-btn" target="_blank" rel="noopener">Open in ${targetName}</a>
+        `;
+        row.querySelector(".title").textContent = t.title;
+        row.querySelector(".artist").textContent = [t.artist, t.album].filter(Boolean).join("  ·  ") || (t.isrc ? "ISRC: " + t.isrc : "Pookify Track");
+        row.querySelector(".open-btn").href = trackUrl(t, activeTarget);
+        list.appendChild(row);
+      });
+    }
+
+    decodePayload().then(data => {
+      if (!data || !data.tracks.length) {
+        document.getElementById("pl-title").textContent = "Pookify Universal Cross-Share";
+        document.getElementById("pl-meta").textContent = "Open a playlist from Pookify using Export → Universal Cross-Share to send it to YouTube Music, Spotify, Apple Music, Tidal, Deezer, JioSaavn, Gaana, and more.";
+        return;
+      }
+      playlist = data;
+      render();
+    }).catch(() => {
+      document.getElementById("pl-title").textContent = "Couldn't read shared playlist link";
+    });
+  </script>
+</body>
+</html>
